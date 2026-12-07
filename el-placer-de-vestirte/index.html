@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taller de estilo personal en Medellín · El Placer de Vestirte | Tati González</title>
-<meta name="description" content="Taller presencial de estilo personal en Medellín con Tati González, coach de imagen. 4 horas para descubrir cómo quieres sentirte y expresarte, y crear tu moodboard. sábado 21 de noviembre · últimos cupos.">
+<meta name="description" content="Taller presencial de estilo personal en Medellín con Tati González, coach de imagen. 4 horas para descubrir cómo quieres sentirte y expresarte, y crear tu moodboard. Sábado 16 de enero · 15 cupos.">
 <link rel="canonical" href="https://www.tatigonzalez.com/el-placer-de-vestirte/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="El Placer de Vestirte · Taller de estilo personal en Medellín">
-<meta property="og:description" content="4 horas para descubrir cómo quieres sentirte y expresarte, y llevarlo a tu forma de vestir. sábado 21 de noviembre · últimos cupos.">
+<meta property="og:description" content="4 horas para descubrir cómo quieres sentirte y expresarte, y llevarlo a tu forma de vestir. Sábado 16 de enero · 15 cupos.">
 <meta property="og:url" content="https://www.tatigonzalez.com/el-placer-de-vestirte/">
 <meta property="og:image" content="https://www.tatigonzalez.com/assets/tati-retrato-ancho.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,8 +20,8 @@
   {
    "@type": "Event",
    "name": "El Placer de Vestirte · Taller de estilo personal",
-   "startDate": "2026-11-21T09:00:00-05:00",
-   "endDate": "2026-11-21T13:00:00-05:00",
+   "startDate": "2027-01-16T09:00:00-05:00",
+   "endDate": "2027-01-16T13:00:00-05:00",
    "description": "Taller presencial de 4 horas con Tati González para descubrir cómo quieres sentirte y expresarte con tu imagen y crear tu moodboard personal.",
    "image": [
     "https://www.tatigonzalez.com/assets/tati-retrato-ancho.jpg"
@@ -30,10 +30,9 @@
    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
    "location": {
     "@type": "Place",
-    "name": "Quokka Coworking · Sede Patio Bonito",
+    "name": "Medellín (lugar por confirmar)",
     "address": {
      "@type": "PostalAddress",
-     "streetAddress": "Tv. 5A #45-91, El Poblado",
      "addressLocality": "Medellín",
      "addressRegion": "Antioquia",
      "addressCountry": "CO"
@@ -54,9 +53,9 @@
     "@type": "Offer",
     "price": "250000",
     "priceCurrency": "COP",
-    "availability": "https://schema.org/SoldOut",
+    "availability": "https://schema.org/InStock",
     "url": "https://www.tatigonzalez.com/el-placer-de-vestirte/#reservar",
-    "validFrom": "2026-11-06"
+    "validFrom": "2026-12-07"
    }
   },
   {
@@ -365,6 +364,13 @@
   @keyframes pulso { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
   @media (max-width:420px){ .promo-pct { font-size:66px; } .promo-reloj div { min-width:58px; } .promo-reloj b { font-size:24px; } }
 
+  /* Descuento de preventa en el hero */
+  .dcto-hero { display:flex; align-items:center; gap:16px; background:linear-gradient(110deg,#3D2C3A 0%,#6E3F5C 60%,#C4909B 100%); color:#fff; border-radius:8px; padding:14px 20px; margin:0 0 20px; max-width:500px; box-shadow:0 10px 26px rgba(61,44,58,.22); }
+  .dcto-hero[hidden] { display:none; }
+  .dcto-pct { font-family:'Montserrat',sans-serif; font-weight:700; font-size:44px; line-height:.9; letter-spacing:-.04em; text-align:center; }
+  .dcto-pct small { display:block; font-size:13px; letter-spacing:.2em; margin-top:4px; }
+  .dcto-txt b { display:block; font-family:'Montserrat',sans-serif; font-weight:700; font-size:16.5px; line-height:1.25; letter-spacing:-.01em; }
+  .dcto-txt span { display:block; font-size:13.5px; color:#F3D9DF; margin-top:4px; }
   /* Sold out */
   .soldout { background:linear-gradient(100deg,#3D2C3A 0%,#6E3F5C 55%,#C4909B 100%); color:#fff; text-align:center; position:relative; overflow:hidden; }
   .soldout-in { max-width:1040px; margin:0 auto; padding:34px 28px 36px; }
@@ -374,10 +380,10 @@
   .soldout small { display:block; margin-top:14px; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#F3D9DF; }
 </style>
 <script>
-  // Descuento real del 10% hasta el viernes 20 de noviembre a las 10:00 p.m. (hora Colombia)
-  var PROMO_FIN = new Date('2026-11-20T22:00:00-05:00'); // ya terminó
+  // Preventa real: 20% de descuento hasta el domingo 20 de diciembre a las 11:59 p.m. (hora Colombia)
+  var PROMO_FIN = new Date('2026-12-20T23:59:59-05:00');
   function promoActiva(){ return new Date() < PROMO_FIN; }
-  function precioVigente(){ return promoActiva() ? '$225.000 COP' : '$250.000 COP'; }
+  function precioVigente(){ return promoActiva() ? '$200.000 COP' : '$250.000 COP'; }
 </script>
 </head>
 <body>
@@ -395,21 +401,13 @@
     </ul>
   </div>
 </nav>
-<section class="soldout" aria-label="Cupos agotados">
-  <div class="soldout-in">
-    <b>SOLD OUT</b>
-    <p>Espera una próxima fecha</p>
-    <a href="https://wa.me/573176912708?text=Hola%20Tati%2C%20quiero%20enterarme%20de%20la%20pr%C3%B3xima%20fecha%20del%20taller%20El%20Placer%20de%20Vestirte." target="_blank" rel="noopener">Avísame primero</a>
-    <small>Gracias a todas las que reservaron su lugar para el sábado 21</small>
-  </div>
-</section>
 <div class="aviso" id="aviso" hidden>
   <div class="aviso-in">
-    <div class="aviso-txt"><small>Inscripciones abiertas</small><span id="avisoTexto">Cierran inscripciones para el sábado 21</span></div>
+    <div class="aviso-txt"><small>Inscripciones abiertas</small><span id="avisoTexto">20% de descuento hasta el 20 de diciembre</span></div>
     <div class="reloj" id="avisoReloj">
       <div><b data-u="d">0</b><i>días</i></div><div><b data-u="h">00</b><i>horas</i></div><div><b data-u="m">00</b><i>min</i></div><div><b data-u="s">00</b><i>seg</i></div>
     </div>
-    <span class="cupos" id="avisoCupos">¡Último cupo!</span>
+    <span class="cupos" id="avisoCupos">Solo 15 cupos</span>
     <a class="btn-aviso" href="#reservar">Reservar mi cupo</a>
   </div>
 </div>
@@ -421,12 +419,16 @@
       <h1>El placer de <em>vestirte</em></h1>
       <p class="sub">Un taller práctico para descubrir cómo quieres sentirte y expresarte, y traducirlo en un estilo propio.</p>
       <div class="datos">
-        <span>Sábado 21 de noviembre</span>
+        <span>Sábado 16 de enero</span>
         <span>9:00 a.m. a 1:00 p.m.</span>
-        <span>Quokka Coworking, El Poblado</span>
-        <span>Sold out</span>
+        <span>Medellín · lugar por confirmar</span>
+        <span>15 cupos</span>
       </div>
       <div class="precio-hero"><strong>$250.000 COP</strong><small>por persona</small></div>
+      <div class="dcto-hero" id="dctoHero" hidden>
+        <div class="dcto-pct">20%<small>OFF</small></div>
+        <div class="dcto-txt"><b>Preventa: pagas $200.000 en vez de $250.000</b><span>Solo hasta el domingo 20 de diciembre. Ahorras $50.000.</span></div>
+      </div>
       <div class="incluye-hero">
         <div class="tit">Incluye</div>
         <ul>
@@ -438,7 +440,7 @@
           <li>Regalo sorpresa</li>
         </ul>
       </div>
-      <a class="btn" href="https://wa.me/573176912708?text=Hola%20Tati%2C%20quiero%20enterarme%20de%20la%20pr%C3%B3xima%20fecha%20del%20taller%20El%20Placer%20de%20Vestirte." target="_blank" rel="noopener">Avísame de la próxima fecha</a>
+      <a class="btn" href="#reservar">Reservar mi cupo</a>
     </div>
     <div class="foto"><img src="../assets/tati-menton.jpg" alt="Tati González, coach de imagen, sonriendo en su estudio" fetchpriority="high" style="object-position:center 25%"></div>
   </div>
@@ -536,19 +538,19 @@
     <div class="etiqueta">Reserva tu lugar</div>
     <h2>Tu fecha</h2>
     <div class="fechas-grid" role="radiogroup" aria-label="Fecha del taller">
-      <label class="fecha" data-fecha="2026-11-21">
-        <input type="radio" name="fecha" value="Sábado 21 de noviembre">
+      <label class="fecha" data-fecha="2027-01-16">
+        <input type="radio" name="fecha" value="Sábado 16 de enero">
         <span class="marca" aria-hidden="true"></span>
         <div class="dia">Sábado</div>
-        <div class="num">21 de noviembre</div>
-        <div class="det">9:00 a.m. a 1:00 p.m.<br>Quokka Coworking · Sede Patio Bonito<br>Tv. 5A #45-91, El Poblado · <a href="https://g.co/kgs/LRPK2G" target="_blank" rel="noopener" style="color:var(--oro)">Ver ubicación</a><br><span class="quedan">¡Último cupo!</span></div>
+        <div class="num">16 de enero</div>
+        <div class="det">9:00 a.m. a 1:00 p.m.<br>Medellín · lugar por confirmar<br>Te confirmamos la dirección antes del taller<br><span class="quedan">15 cupos</span></div>
       </label>
     </div>
 
     <div class="formulario" id="formulario">
       <div id="pasoDatos">
         <h3>Tus datos</h3>
-        <p class="resumen" id="resumen">Sábado 21 de noviembre · $250.000 COP</p>
+        <p class="resumen" id="resumen">Sábado 16 de enero · $250.000 COP</p>
         <div class="campos">
           <div class="ancho"><label for="fNombre">Nombre completo</label><input id="fNombre" autocomplete="name"></div>
           <div><label for="fCorreo">Correo</label><input id="fCorreo" type="email" autocomplete="email"></div>
@@ -568,7 +570,7 @@
             <div class="tit">Tarjeta o PSE</div>
             <div class="sub">Pago en línea seguro con Bold: tarjeta de crédito, débito o PSE.</div>
             <ol class="pasos-pago"><li>Toca el botón y completa el pago en Bold.</li><li>Toma captura de la confirmación.</li><li>Envíala por WhatsApp a Tati.</li></ol>
-            <a class="btn" id="lBold" href="https://checkout.bold.co/payment/LNK_661F7DRFWN" target="_blank" rel="noopener">Pagar $250.000 COP con Bold</a>
+            <a class="btn" id="lBold" href="#" target="_blank" rel="noopener">Pagar $250.000 COP con Bold</a>
             <a class="copiar" id="lWhatsBold" target="_blank" rel="noopener" style="text-align:center;margin-top:12px;text-decoration:none">Ya pagué · Enviar confirmación</a>
           </div>
           <div class="pago">
@@ -599,7 +601,7 @@
     <details><summary>¿Tengo que comprar ropa para asistir?</summary><p>No. Trabajaremos con fotografías de prendas, referencias visuales y combinaciones, para que puedas experimentar con más claridad en tu vida cotidiana.</p></details>
     <details><summary>¿Voy a salir con mi estilo completamente definido?</summary><p>En cuatro horas no buscamos cerrar todo tu proceso de imagen. La intención es que salgas con una dirección visual más clara, tu moodboard y algunas ideas concretas para poner en práctica.</p></details>
     <details><summary>¿Cuántos cupos hay?</summary><p>15 cupos en total, para cuidar el espacio de trabajo y la participación de cada persona.</p></details>
-    <details><summary>¿Cómo pago?</summary><p>Después de llenar tus datos completas el pago con tarjeta, PSE o transferencia. Tu cupo queda confirmado cuando el pago se aprueba.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Después de llenar tus datos ves los datos para pagar por transferencia Bancolombia. Envías el comprobante por WhatsApp y tu cupo queda confirmado.</p></details>
     <details><summary>¿Qué pasa si no puedo asistir después de pagar?</summary><p>Escríbenos por WhatsApp lo antes posible y te ayudamos a encontrar una solución.</p></details>
   </div>
 </section>
@@ -608,8 +610,8 @@
   <div class="wrap">
     <div class="etiqueta">Empieza con una pregunta</div>
     <h2>¿Cómo quiero sentirme y qué quiero expresar <em>con mi imagen?</em></h2>
-    <a class="btn" href="https://wa.me/573176912708?text=Hola%20Tati%2C%20quiero%20enterarme%20de%20la%20pr%C3%B3xima%20fecha%20del%20taller%20El%20Placer%20de%20Vestirte." target="_blank" rel="noopener">Avísame de la próxima fecha</a>
-    <p class="pie">Sábado 21 de noviembre · El Poblado, Medellín · 9 a.m. a 1 p.m. · $250.000 COP</p>
+    <a class="btn" href="#reservar">Reservar mi cupo</a>
+    <p class="pie">Sábado 16 de enero · Medellín · 9 a.m. a 1 p.m. · $250.000 COP</p>
   </div>
 </section>
 
@@ -618,8 +620,8 @@
 </footer>
 
 <div class="barra" id="barra" aria-hidden="true">
-  <div><b>$250.000 COP</b><small>Sold out · espera una próxima fecha</small></div>
-  <a class="btn" href="https://wa.me/573176912708?text=Hola%20Tati%2C%20quiero%20enterarme%20de%20la%20pr%C3%B3xima%20fecha%20del%20taller%20El%20Placer%20de%20Vestirte." target="_blank" rel="noopener" tabindex="-1">Avísame</a>
+  <div><b>$250.000 COP</b><small>Sábado 16 de enero · 15 cupos</small></div>
+  <a class="btn" href="#reservar" tabindex="-1">Reservar</a>
 </div>
 
 <script>
@@ -655,9 +657,9 @@
     e.textContent = '';
     try { fetch(HOJA_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(d) }); } catch(x){}
     var primer = d.nombre.split(' ')[0]; primer = primer.charAt(0).toUpperCase() + primer.slice(1).toLowerCase();
-    var msg = 'Hola Tati, soy ' + d.nombre + '. Me inscribí al taller El Placer de Vestirte para el ' + fechaElegida + '. Te envío el comprobante de la transferencia de ' + precioVigente() + (promoActiva() ? ' (con el 10% de descuento)' : '') + '.';
+    var msg = 'Hola Tati, soy ' + d.nombre + '. Me inscribí al taller El Placer de Vestirte para el ' + fechaElegida + '. Te envío el comprobante de la transferencia de ' + precioVigente() + (promoActiva() ? ' (con el 20% de descuento de preventa)' : '') + '.';
     var dudas = 'Hola Tati, soy ' + d.nombre + '. Me inscribí al taller El Placer de Vestirte para el ' + fechaElegida + ' y tengo una pregunta sobre el pago.';
-    if(document.getElementById('lBold').getAttribute('href') === '#' || !promoActiva()){ document.getElementById('pagoBold').style.display='none'; document.querySelector('.pagos').classList.add('solo'); }
+    if(document.getElementById('lBold').getAttribute('href') === '#'){ document.getElementById('pagoBold').style.display='none'; document.querySelector('.pagos').classList.add('solo'); }
     document.getElementById('lNombre').textContent = primer;
     document.getElementById('lTexto').textContent = 'Recibimos tus datos para el ' + fechaElegida.toLowerCase() + '. Ahora completa el pago para confirmar tu cupo.';
     document.getElementById('lWhats').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
@@ -704,7 +706,7 @@
 (function(){
   // Cuenta regresiva real al cierre de inscripciones de cada fecha (hora Colombia)
   var CIERRES = [
-    { fecha:'2026-11-21', nombre:'sábado 21', cierre:new Date('2026-11-20T22:30:00-05:00'), cupos:1 }
+    { fecha:'2027-01-16', nombre:'sábado 16 de enero', cierre:new Date('2027-01-15T22:00:00-05:00'), cupos:15 }
   ];
   var aviso=document.getElementById('aviso'), reloj=document.getElementById('avisoReloj'),
       texto=document.getElementById('avisoTexto'), cupos=document.getElementById('avisoCupos'), menu=document.getElementById('menu');
@@ -722,11 +724,13 @@
       if(!act && ahora<=c.cierre) act=c;
     });
     if(!act){ aviso.hidden=true; if(typeof cerrarInscripciones==='function') cerrarInscripciones(); return; }
-    var ms=act.cierre-ahora, d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60, sg=Math.floor(ms/1e3)%60;
-    if(!texto.dataset.para || texto.dataset.para!==act.fecha){
-      texto.dataset.para=act.fecha;
-      texto.textContent='Cierran inscripciones para el '+act.nombre;
-      if(act.cupos){ cupos.hidden=false; cupos.textContent= act.cupos===1 ? '¡Último cupo!' : 'Quedan '+act.cupos+' cupos'; } else cupos.hidden=true;
+    var meta = promoActiva() ? PROMO_FIN : act.cierre;
+    var ms=meta-ahora, d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60, sg=Math.floor(ms/1e3)%60;
+    var clave=act.fecha+(promoActiva()?'p':'');
+    if(texto.dataset.para!==clave){
+      texto.dataset.para=clave;
+      texto.textContent= promoActiva() ? '20% de descuento: termina el 20 de diciembre' : 'Cierran inscripciones para el '+act.nombre;
+      if(act.cupos){ cupos.hidden=false; cupos.textContent= act.cupos===1 ? '¡Último cupo!' : 'Solo '+act.cupos+' cupos'; } else cupos.hidden=true;
     }
     var v={d:d,h:dos(h),m:dos(m),s:dos(sg)}; reloj.querySelectorAll('b').forEach(function(x){ x.textContent=v[x.dataset.u]; }); reloj.firstElementChild.style.display = d>0 ? '' : 'none';
     aviso.hidden=false;
@@ -739,14 +743,14 @@
   <div class="promo">
     <button class="promo-cerrar" id="promoX" aria-label="Cerrar">×</button>
     <div class="promo-in">
-      <div class="promo-sello">Extendido hasta mañana</div>
-      <div class="promo-pct">10%<small> OFF</small></div>
-      <h3 id="promoTit">en El placer de vestirte</h3>
-      <div class="promo-precio"><s>$250.000</s><b>$225.000</b></div>
+      <div class="promo-sello">Preventa · nueva fecha</div>
+      <div class="promo-pct">20%<small> OFF</small></div>
+      <h3 id="promoTit">El placer de vestirte<br><span style="font-weight:500;font-size:16px;color:#F3D9DF">Sábado 16 de enero · 9 a.m. a 1 p.m.</span></h3>
+      <div class="promo-precio"><s>$250.000</s><b>$200.000</b></div>
       <div class="promo-reloj" id="promoReloj">
-        <div><b data-u="h">00</b><i>horas</i></div><div><b data-u="m">00</b><i>min</i></div><div><b data-u="s">00</b><i>seg</i></div>
+        <div><b data-u="d">0</b><i>días</i></div><div><b data-u="h">00</b><i>horas</i></div><div><b data-u="m">00</b><i>min</i></div><div><b data-u="s">00</b><i>seg</i></div>
       </div>
-      <p class="promo-nota">El descuento termina hoy a las 10:00 p.m.</p>
+      <p class="promo-nota">Descuento hasta el domingo 20 de diciembre · solo 15 cupos</p>
       <button class="promo-btn" id="promoIr">Reservar con descuento</button>
       <button class="promo-no" id="promoNo">Ahora no</button>
     </div>
@@ -755,7 +759,7 @@
 <script>
 (function(){
   if(!promoActiva()) return;
-  var BASE='$250.000 COP', OFERTA='$225.000 COP';
+  var BASE='$250.000 COP', OFERTA='$200.000 COP';
   // Cambia el precio visible en la página mientras dure la promo
   function cambiarPrecios(de,a){
     var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n,lista=[];
@@ -763,39 +767,40 @@
     lista.forEach(function(t){ t.nodeValue=t.nodeValue.split(de).join(a); });
   }
   cambiarPrecios(BASE,OFERTA);
-  if(new Date() >= new Date('2026-11-20T00:00:00-05:00')){ document.querySelector('.promo-sello').textContent='Último día'; document.querySelector('.promo-nota').textContent='El descuento termina hoy a las 10:00 p.m.'; }
+  if(new Date() >= new Date('2026-12-20T00:00:00-05:00')){ document.querySelector('.promo-sello').textContent='Último día'; document.querySelector('.promo-nota').textContent='El descuento termina hoy a la medianoche'; }
+  var dh=document.getElementById('dctoHero'); if(dh) dh.hidden=false;
   var ph=document.querySelector('.precio-hero strong');
   if(ph) ph.insertAdjacentHTML('afterbegin','<span class="tachado">$250.000</span>');
   var m=document.getElementById('promo'), rel=document.getElementById('promoReloj');
   function dos(n){ return (n<10?'0':'')+n; }
   function abrir(){ m.hidden=false; requestAnimationFrame(function(){ m.classList.add('ver'); }); document.getElementById('promoIr').focus(); }
-  function cerrar(){ m.classList.remove('ver'); setTimeout(function(){ m.hidden=true; },350); try{ sessionStorage.setItem('promo10b','visto'); }catch(e){} }
+  function cerrar(){ m.classList.remove('ver'); setTimeout(function(){ m.hidden=true; },350); try{ sessionStorage.setItem('promo20ene','visto'); }catch(e){} }
   document.getElementById('promoX').onclick=cerrar; document.getElementById('promoNo').onclick=cerrar;
   m.addEventListener('click',function(e){ if(e.target===m) cerrar(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !m.hidden) cerrar(); });
   document.getElementById('promoIr').onclick=function(){ cerrar(); document.getElementById('reservar').scrollIntoView({behavior:'smooth'}); };
   function tick(){
     var ms=PROMO_FIN-new Date();
-    if(ms<=0){ clearInterval(iv); m.hidden=true; var pb=document.getElementById('pagoBold'); if(pb){ pb.style.display='none'; var pg=document.querySelector('.pagos'); if(pg) pg.classList.add('solo'); } cambiarPrecios(OFERTA,BASE); var t=document.querySelector('.tachado'); if(t) t.remove(); return; }
-    var v={h:dos(Math.floor(ms/36e5)),m:dos(Math.floor(ms/6e4)%60),s:dos(Math.floor(ms/1e3)%60)};
+    if(ms<=0){ clearInterval(iv); m.hidden=true; var pb=document.getElementById('pagoBold'); if(pb){ pb.style.display='none'; var pg=document.querySelector('.pagos'); if(pg) pg.classList.add('solo'); } cambiarPrecios(OFERTA,BASE); var t=document.querySelector('.tachado'); if(t) t.remove(); if(dh) dh.hidden=true; return; }
+    var v={d:Math.floor(ms/864e5),h:dos(Math.floor(ms/36e5)%24),m:dos(Math.floor(ms/6e4)%60),s:dos(Math.floor(ms/1e3)%60)};
+    rel.firstElementChild.style.display = v.d>0 ? '' : 'none';
     rel.querySelectorAll('b').forEach(function(x){ x.textContent=v[x.dataset.u]; });
   }
   tick(); var iv=setInterval(tick,1000);
-  var visto=false; try{ visto=sessionStorage.getItem('promo10b')==='visto'; }catch(e){}
+  var visto=false; try{ visto=sessionStorage.getItem('promo20ene')==='visto'; }catch(e){}
   if(!visto) setTimeout(abrir,1200);
 })();
 </script>
 
 <script>
   // Solo hay una fecha: queda elegida al cargar
-  (function(){ var c=document.querySelector('.fecha[data-fecha="2026-11-21"]'); if(c && !c.classList.contains('cerrada')) c.click(); })();
+  (function(){ var c=document.querySelector('.fecha[data-fecha="2027-01-16"]'); if(c && !c.classList.contains('cerrada')){ var y=window.scrollY; c.click(); window.scrollTo(0,y); } })();
   // Cuando cierran inscripciones, el formulario se reemplaza por un aviso
   function cerrarInscripciones(){
     var f=document.getElementById('formulario'); if(!f || f.dataset.cerrado) return; f.dataset.cerrado='1';
     var msg=encodeURIComponent('Hola Tati, quiero enterarme de la próxima fecha del taller El Placer de Vestirte.');
-    f.innerHTML='<div style="text-align:center;padding:14px 0"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:40px;letter-spacing:-.02em;color:var(--ciruela);line-height:1">SOLD OUT</div><p class="gris" style="margin:12px 0 20px">Los cupos para el sábado 21 se agotaron. Espera una próxima fecha: escríbenos y te avisamos primero.</p><a class="btn btn-claro" target="_blank" rel="noopener" href="'+'https://wa.me/573176912708?text=Hola%20Tati%2C%20quiero%20enterarme%20de%20la%20pr%C3%B3xima%20fecha%20del%20taller%20El%20Placer%20de%20Vestirte.'+'">Avísame de la próxima fecha</a></div>';
+    f.innerHTML='<div style="text-align:center;padding:14px 0"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:40px;letter-spacing:-.02em;color:var(--ciruela);line-height:1">SOLD OUT</div><p class="gris" style="margin:12px 0 20px">Los cupos para esta fecha se agotaron. Espera una próxima fecha: escríbenos y te avisamos primero.</p><a class="btn btn-claro" target="_blank" rel="noopener" href="'+'https://wa.me/573176912708?text=Hola%20Tati%2C%20quiero%20enterarme%20de%20la%20pr%C3%B3xima%20fecha%20del%20taller%20El%20Placer%20de%20Vestirte.'+'">Avísame de la próxima fecha</a></div>';
   }
-  cerrarInscripciones();
 </script>
 </body>
 </html>

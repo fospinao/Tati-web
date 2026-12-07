@@ -834,5 +834,71 @@
     document.addEventListener('keydown', function(e){ if(e.key==='Escape') cerrar(); });
   })();
 </script>
+
+<!-- Pop-up preventa El placer de vestirte (se muestra solo hasta el 20 de diciembre de 2026) -->
+<style>
+  .pv-fondo { position:fixed; inset:0; z-index:200; background:rgba(30,20,28,.62); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; padding:18px; opacity:0; transition:opacity .35s; }
+  .pv-fondo[hidden] { display:none; }
+  .pv-fondo.ver { opacity:1; }
+  .pv { position:relative; width:100%; max-width:440px; border-radius:14px; overflow:hidden; color:#fff; text-align:center; background:linear-gradient(150deg,#3D2C3A 0%,#6E3F5C 55%,#C4909B 100%); box-shadow:0 30px 80px rgba(0,0,0,.35); transform:translateY(16px) scale(.97); transition:transform .35s; padding:34px 28px 26px; font-family:'Jost',sans-serif; }
+  .pv-fondo.ver .pv { transform:none; }
+  .pv-x { position:absolute; top:10px; right:12px; width:34px; height:34px; border:0; border-radius:50%; background:rgba(255,255,255,.15); color:#fff; font-size:20px; line-height:34px; cursor:pointer; }
+  .pv-sello { display:inline-block; font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:#F3D9DF; border:1px solid rgba(255,255,255,.35); border-radius:20px; padding:5px 14px; margin-bottom:14px; }
+  .pv-pct { font-family:'Montserrat',sans-serif; font-weight:700; font-size:78px; line-height:.9; letter-spacing:-.04em; }
+  .pv-pct small { font-size:.42em; letter-spacing:0; }
+  .pv h3 { font-size:20px !important; margin:10px 0 4px; color:#fff; }
+  .pv-fecha { color:#F3D9DF; font-size:15px; margin-bottom:14px; }
+  .pv-precio { margin-bottom:16px; }
+  .pv-precio s { opacity:.7; font-size:16px; margin-right:10px; }
+  .pv-precio b { font-family:'Montserrat',sans-serif; font-size:30px; }
+  .pv-reloj { display:flex; justify-content:center; gap:8px; margin:4px 0 6px; }
+  .pv-reloj div { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:8px; min-width:62px; padding:8px 6px 6px; }
+  .pv-reloj b { display:block; font-family:'Montserrat',sans-serif; font-size:26px; line-height:1; font-variant-numeric:tabular-nums; }
+  .pv-reloj i { display:block; font-style:normal; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#F3D9DF; margin-top:4px; }
+  .pv-nota { font-size:12.5px; color:#F3D9DF; margin:8px 0 18px; }
+  .pv-btn { display:block; width:100%; background:#fff; color:#3D2C3A; border-radius:4px; padding:15px; font:600 13px 'Jost',sans-serif; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; }
+  .pv-btn:hover { background:#F7F4EF; }
+  .pv-no { background:none; border:0; color:#F3D9DF; font:400 12.5px 'Jost',sans-serif; margin-top:12px; cursor:pointer; text-decoration:underline; }
+  @media (max-width:420px){ .pv-pct { font-size:66px; } .pv-reloj div { min-width:54px; } .pv-reloj b { font-size:22px; } }
+</style>
+<div class="pv-fondo" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvTit">
+  <div class="pv">
+    <button class="pv-x" id="pvX" aria-label="Cerrar">×</button>
+    <div class="pv-sello">Preventa · nueva fecha</div>
+    <div class="pv-pct">20%<small> OFF</small></div>
+    <h3 id="pvTit">Taller El placer de vestirte</h3>
+    <div class="pv-fecha">Sábado 16 de enero · 9 a.m. a 1 p.m. · Medellín</div>
+    <div class="pv-precio"><s>$250.000</s><b>$200.000</b></div>
+    <div class="pv-reloj" id="pvReloj">
+      <div><b data-u="d">0</b><i>días</i></div><div><b data-u="h">00</b><i>horas</i></div><div><b data-u="m">00</b><i>min</i></div><div><b data-u="s">00</b><i>seg</i></div>
+    </div>
+    <p class="pv-nota">Descuento hasta el domingo 20 de diciembre · solo 15 cupos</p>
+    <a class="pv-btn" href="/el-placer-de-vestirte/#reservar">Reservar con descuento</a>
+    <button class="pv-no" id="pvNo">Ahora no</button>
+  </div>
+</div>
+<script>
+(function(){
+  var FIN = new Date('2026-12-20T23:59:59-05:00');
+  if(new Date() >= FIN) return;
+  var m=document.getElementById('pv'), rel=document.getElementById('pvReloj');
+  function dos(n){ return (n<10?'0':'')+n; }
+  function abrir(){ m.hidden=false; requestAnimationFrame(function(){ m.classList.add('ver'); }); }
+  function cerrar(){ m.classList.remove('ver'); setTimeout(function(){ m.hidden=true; },350); try{ sessionStorage.setItem('promo20ene','visto'); }catch(e){} }
+  document.getElementById('pvX').onclick=cerrar; document.getElementById('pvNo').onclick=cerrar;
+  m.addEventListener('click',function(e){ if(e.target===m) cerrar(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !m.hidden) cerrar(); });
+  function tick(){
+    var ms=FIN-new Date();
+    if(ms<=0){ clearInterval(iv); m.hidden=true; return; }
+    var v={d:Math.floor(ms/864e5),h:dos(Math.floor(ms/36e5)%24),m:dos(Math.floor(ms/6e4)%60),s:dos(Math.floor(ms/1e3)%60)};
+    rel.firstElementChild.style.display = v.d>0 ? '' : 'none';
+    rel.querySelectorAll('b').forEach(function(x){ x.textContent=v[x.dataset.u]; });
+  }
+  tick(); var iv=setInterval(tick,1000);
+  var visto=false; try{ visto=sessionStorage.getItem('promo20ene')==='visto'; }catch(e){}
+  if(!visto) setTimeout(abrir,1500);
+})();
+</script>
 </body>
 </html>
