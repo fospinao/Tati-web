@@ -872,7 +872,7 @@
     <div class="pv-reloj" id="pvReloj">
       <div><b data-u="d">0</b><i>días</i></div><div><b data-u="h">00</b><i>horas</i></div><div><b data-u="m">00</b><i>min</i></div><div><b data-u="s">00</b><i>seg</i></div>
     </div>
-    <p class="pv-nota">Descuento hasta el domingo 20 de diciembre · solo 15 cupos</p>
+    <p class="pv-nota">Descuento hasta el domingo 20 de diciembre · <span id="pvCupos">cupos limitados</span></p>
     <a class="pv-btn" href="/el-placer-de-vestirte/#reservar">Reservar con descuento</a>
     <button class="pv-no" id="pvNo">Ahora no</button>
   </div>
@@ -897,7 +897,17 @@
   }
   tick(); var iv=setInterval(tick,1000);
   var visto=false; try{ visto=sessionStorage.getItem('promo20ene')==='visto'; }catch(e){}
-  if(!visto) setTimeout(abrir,1500);
+  // Cupos reales: total en talleres.json menos inscritas pagadas en la hoja
+  var total=null, pagados=null, agotado=false;
+  function listo(){ if(total===null||pagados===null) return; var n=Math.max(0,total-pagados);
+    if(n<=0){ agotado=true; m.hidden=true; return; }
+    document.getElementById('pvCupos').textContent = n===1 ? '¡último cupo!' : 'quedan '+n+' cupos'; }
+  fetch('/talleres.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){ var t=j['El Placer de Vestirte']; if(t&&t.cupos){ total=Number(t.cupos); listo(); } }).catch(function(){});
+  window.__cuposInicio=function(d){ if(d&&typeof d.pagados==='number'){ pagados=d.pagados; listo(); } };
+  var sc=document.createElement('script');
+  sc.src='https://script.google.com/macros/s/AKfycbwVsb_S0zJgqTh1JYa85V4mBh2N6E90YPHu6g-HZP3gPFdKEgQDb9IwlbGRx8jSEZv2/exec?accion=cupos&taller='+encodeURIComponent('El Placer de Vestirte')+'&fecha='+encodeURIComponent('Sábado 16 de enero')+'&callback=__cuposInicio&v='+Date.now();
+  sc.async=true; document.body.appendChild(sc);
+  if(!visto) setTimeout(function(){ if(!agotado) abrir(); },1500);
 })();
 </script>
 </body>

@@ -4,6 +4,7 @@
     "hora": "9:00 a.m. a 1:00 p.m.",
     "lugar": "Medellín · lugar por confirmar",
     "direccion": "Te enviamos la dirección exacta por WhatsApp antes del taller",
-    "mapa": ""
+    "mapa": "",
+    "cupos": 15
   }
 }

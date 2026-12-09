@@ -407,7 +407,7 @@
     <div class="reloj" id="avisoReloj">
       <div><b data-u="d">0</b><i>días</i></div><div><b data-u="h">00</b><i>horas</i></div><div><b data-u="m">00</b><i>min</i></div><div><b data-u="s">00</b><i>seg</i></div>
     </div>
-    <span class="cupos" id="avisoCupos">Solo 15 cupos</span>
+    <span class="cupos" id="avisoCupos">Cupos limitados</span>
     <a class="btn-aviso" href="#reservar">Reservar mi cupo</a>
   </div>
 </div>
@@ -422,7 +422,7 @@
         <span>Sábado 16 de enero</span>
         <span>9:00 a.m. a 1:00 p.m.</span>
         <span data-t="lugar">Medellín · lugar por confirmar</span>
-        <span>15 cupos</span>
+        <span data-cupos>Cupos limitados</span>
       </div>
       <div class="precio-hero"><strong>$250.000 COP</strong><small>por persona</small></div>
       <div class="dcto-hero" id="dctoHero" hidden>
@@ -543,7 +543,7 @@
         <span class="marca" aria-hidden="true"></span>
         <div class="dia">Sábado</div>
         <div class="num">16 de enero</div>
-        <div class="det"><span data-t="hora">9:00 a.m. a 1:00 p.m.</span><br><span data-t="lugar">Medellín · lugar por confirmar</span><br><span data-t="direccion">Te enviamos la dirección exacta por WhatsApp antes del taller</span><span data-t="mapa"></span><br><span class="quedan">15 cupos</span></div>
+        <div class="det"><span data-t="hora">9:00 a.m. a 1:00 p.m.</span><br><span data-t="lugar">Medellín · lugar por confirmar</span><br><span data-t="direccion">Te enviamos la dirección exacta por WhatsApp antes del taller</span><span data-t="mapa"></span><br><span class="quedan" data-cupos>Cupos limitados</span></div>
       </label>
     </div>
 
@@ -620,7 +620,7 @@
 </footer>
 
 <div class="barra" id="barra" aria-hidden="true">
-  <div><b>$250.000 COP</b><small>Sábado 16 de enero · 15 cupos</small></div>
+  <div><b>$250.000 COP</b><small>Sábado 16 de enero · <span data-cupos>Cupos limitados</span></small></div>
   <a class="btn" href="#reservar" tabindex="-1">Reservar</a>
 </div>
 
@@ -706,8 +706,9 @@
 (function(){
   // Cuenta regresiva real al cierre de inscripciones de cada fecha (hora Colombia)
   var CIERRES = [
-    { fecha:'2027-01-16', nombre:'sábado 16 de enero', cierre:new Date('2027-01-15T22:00:00-05:00'), cupos:15 }
+    { fecha:'2027-01-16', nombre:'sábado 16 de enero', cierre:new Date('2027-01-15T22:00:00-05:00'), cupos:0 }
   ];
+  window.CIERRES = CIERRES;
   var aviso=document.getElementById('aviso'), reloj=document.getElementById('avisoReloj'),
       texto=document.getElementById('avisoTexto'), cupos=document.getElementById('avisoCupos'), menu=document.getElementById('menu');
   function dos(n){ return (n<10?'0':'')+n; }
@@ -730,9 +731,10 @@
     if(texto.dataset.para!==clave){
       texto.dataset.para=clave;
       texto.textContent= promoActiva() ? '20% de descuento: termina el 20 de diciembre' : 'Cierran inscripciones para el '+act.nombre;
-      if(act.cupos){ cupos.hidden=false; cupos.textContent= act.cupos===1 ? '¡Último cupo!' : 'Solo '+act.cupos+' cupos'; } else cupos.hidden=true;
+      if(act.cupos){ cupos.hidden=false; cupos.textContent= act.cupos===1 ? '¡Último cupo!' : 'Quedan '+act.cupos+' cupos'; } else cupos.textContent='Cupos limitados';
     }
     var v={d:d,h:dos(h),m:dos(m),s:dos(sg)}; reloj.querySelectorAll('b').forEach(function(x){ x.textContent=v[x.dataset.u]; }); reloj.firstElementChild.style.display = d>0 ? '' : 'none';
+    if(window.__agotado){ aviso.hidden=true; return; }
     aviso.hidden=false;
   }
   ajustarTope(); addEventListener('resize',ajustarTope); tick(); setInterval(tick,1000);
@@ -750,7 +752,7 @@
       <div class="promo-reloj" id="promoReloj">
         <div><b data-u="d">0</b><i>días</i></div><div><b data-u="h">00</b><i>horas</i></div><div><b data-u="m">00</b><i>min</i></div><div><b data-u="s">00</b><i>seg</i></div>
       </div>
-      <p class="promo-nota">Descuento hasta el domingo 20 de diciembre · solo 15 cupos</p>
+      <p class="promo-nota">Descuento hasta el domingo 20 de diciembre · <span data-cupos>cupos limitados</span></p>
       <button class="promo-btn" id="promoIr">Reservar con descuento</button>
       <button class="promo-no" id="promoNo">Ahora no</button>
     </div>
@@ -773,7 +775,7 @@
   if(ph) ph.insertAdjacentHTML('afterbegin','<span class="tachado">$250.000</span>');
   var m=document.getElementById('promo'), rel=document.getElementById('promoReloj');
   function dos(n){ return (n<10?'0':'')+n; }
-  function abrir(){ m.hidden=false; requestAnimationFrame(function(){ m.classList.add('ver'); }); document.getElementById('promoIr').focus(); }
+  function abrir(){ if(window.__agotado) return; m.hidden=false; requestAnimationFrame(function(){ m.classList.add('ver'); }); document.getElementById('promoIr').focus(); }
   function cerrar(){ m.classList.remove('ver'); setTimeout(function(){ m.hidden=true; },350); try{ sessionStorage.setItem('promo20ene','visto'); }catch(e){} }
   document.getElementById('promoX').onclick=cerrar; document.getElementById('promoNo').onclick=cerrar;
   m.addEventListener('click',function(e){ if(e.target===m) cerrar(); });
@@ -811,6 +813,43 @@
       e.innerHTML = ' · <a target="_blank" rel="noopener" style="color:var(--oro)"></a>'; e.firstElementChild.href = t.mapa; e.firstElementChild.textContent = 'Ver ubicación';
     });
   }).catch(function(){});
+</script>
+<script>
+  // Cupos que quedan = cupos del taller (talleres.json) − inscritas en "Pagado" en la hoja de Tati
+  (function(){
+    var HOJA = 'https://script.google.com/macros/s/AKfycbwVsb_S0zJgqTh1JYa85V4mBh2N6E90YPHu6g-HZP3gPFdKEgQDb9IwlbGRx8jSEZv2/exec';
+    var TALLER = 'El Placer de Vestirte', FECHA = 'Sábado 16 de enero', ISO = '2027-01-16';
+    function texto(n, may){ return n<=0 ? 'Sold out' : n===1 ? '¡Último cupo!' : (may?'Quedan ':'quedan ')+n+' cupos'; }
+    function pintar(total, pagados){
+      var n = Math.max(0, total - pagados);
+      document.querySelectorAll('[data-cupos]').forEach(function(e){
+        var may = !e.closest('.promo-nota');
+        e.textContent = texto(n, may);
+      });
+      if(window.CIERRES){
+        window.CIERRES.forEach(function(c){ if(c.fecha===ISO) c.cupos = n; });
+        var t=document.getElementById('avisoTexto'); if(t) t.dataset.para='';
+      }
+      if(n<=0){
+        var card=document.querySelector('.fecha[data-fecha="'+ISO+'"]');
+        if(card){ card.classList.add('cerrada'); card.querySelector('input').disabled=true; }
+        window.__agotado = true;
+        var pr=document.getElementById('promo'); if(pr){ pr.classList.remove('ver'); pr.hidden=true; }
+        var av=document.getElementById('aviso'); if(av) av.hidden=true;
+        document.querySelectorAll('a[href="#reservar"]').forEach(function(a){ a.textContent = a.closest('.barra') ? 'Sold out' : 'Sold out · espera una próxima fecha'; });
+        if(typeof cerrarInscripciones==='function') cerrarInscripciones();
+      }
+    }
+    var total = null, pagados = null;
+    function listo(){ if(total!==null && pagados!==null) pintar(total, pagados); }
+    fetch('/talleres.json?v=' + Date.now()).then(function(r){ return r.json(); }).then(function(j){
+      var t=j[TALLER]; if(t && t.cupos){ total = Number(t.cupos); listo(); }
+    }).catch(function(){});
+    window.__cuposTaller = function(d){ if(d && typeof d.pagados==='number'){ pagados = d.pagados; listo(); } };
+    var s=document.createElement('script');
+    s.src = HOJA + '?accion=cupos&taller=' + encodeURIComponent(TALLER) + '&fecha=' + encodeURIComponent(FECHA) + '&callback=__cuposTaller&v=' + Date.now();
+    s.async = true; document.body.appendChild(s);
+  })();
 </script>
 </body>
 </html>
