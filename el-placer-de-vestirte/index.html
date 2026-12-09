@@ -421,7 +421,7 @@
       <div class="datos">
         <span>Sábado 16 de enero</span>
         <span>9:00 a.m. a 1:00 p.m.</span>
-        <span>Medellín · lugar por confirmar</span>
+        <span data-t="lugar">Medellín · lugar por confirmar</span>
         <span>15 cupos</span>
       </div>
       <div class="precio-hero"><strong>$250.000 COP</strong><small>por persona</small></div>
@@ -543,7 +543,7 @@
         <span class="marca" aria-hidden="true"></span>
         <div class="dia">Sábado</div>
         <div class="num">16 de enero</div>
-        <div class="det">9:00 a.m. a 1:00 p.m.<br>Medellín · lugar por confirmar<br>Te confirmamos la dirección antes del taller<br><span class="quedan">15 cupos</span></div>
+        <div class="det"><span data-t="hora">9:00 a.m. a 1:00 p.m.</span><br><span data-t="lugar">Medellín · lugar por confirmar</span><br><span data-t="direccion">Te enviamos la dirección exacta por WhatsApp antes del taller</span><span data-t="mapa"></span><br><span class="quedan">15 cupos</span></div>
       </label>
     </div>
 
@@ -801,6 +801,16 @@
     var msg=encodeURIComponent('Hola Tati, quiero enterarme de la próxima fecha del taller El Placer de Vestirte.');
     f.innerHTML='<div style="text-align:center;padding:14px 0"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:40px;letter-spacing:-.02em;color:var(--ciruela);line-height:1">SOLD OUT</div><p class="gris" style="margin:12px 0 20px">Los cupos para esta fecha se agotaron. Espera una próxima fecha: escríbenos y te avisamos primero.</p><a class="btn btn-claro" target="_blank" rel="noopener" href="'+'https://wa.me/573176912708?text=Hola%20Tati%2C%20quiero%20enterarme%20de%20la%20pr%C3%B3xima%20fecha%20del%20taller%20El%20Placer%20de%20Vestirte.'+'">Avísame de la próxima fecha</a></div>';
   }
+</script>
+<script>
+  // Lugar, hora y dirección salen de /talleres.json (el mismo archivo que usa el correo de confirmación)
+  fetch('/talleres.json?v=' + Date.now()).then(function(r){ return r.json(); }).then(function(j){
+    var t = j['El Placer de Vestirte']; if(!t) return;
+    ['lugar','hora','direccion'].forEach(function(k){ if(t[k]) document.querySelectorAll('[data-t="'+k+'"]').forEach(function(e){ e.textContent = t[k]; }); });
+    if(t.mapa) document.querySelectorAll('[data-t="mapa"]').forEach(function(e){
+      e.innerHTML = ' · <a target="_blank" rel="noopener" style="color:var(--oro)"></a>'; e.firstElementChild.href = t.mapa; e.firstElementChild.textContent = 'Ver ubicación';
+    });
+  }).catch(function(){});
 </script>
 </body>
 </html>
