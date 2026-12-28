@@ -331,6 +331,11 @@
   .banner-estudio p{color:rgba(247,244,239,.8);max-width:480px;margin:0 auto 26px}
   .banner-estudio .btn-solid{background:var(--rosa);border-color:var(--rosa)}
   .banner-estudio .btn-solid:hover{background:var(--oro);border-color:var(--oro)}
+  .banner-estudio.claro{background:var(--blanco);color:var(--ciruela)}
+  .banner-estudio.claro h2{color:var(--ciruela)}
+  .banner-estudio.claro p{color:var(--grafito)}
+  .banner-estudio.claro .btn-solid{background:var(--ciruela);border-color:var(--ciruela)}
+  .banner-estudio.claro .btn-solid:hover{background:var(--rosa);border-color:var(--rosa)}
 
   /* ---------- Reinicia tu imagen + agenda ---------- */
   .reinicia { background: var(--blanco); }
@@ -412,7 +417,7 @@
 
   /* ---------- Menú ---------- */
   .menu { position: sticky; top: 0; z-index: 80; background: rgba(247,244,239,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(61,44,58,.10); }
-  .menu-in { max-width: 1040px; margin: 0 auto; padding: 0 28px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .menu-in { max-width: 1240px; margin: 0 auto; padding: 0 28px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .menu-logo { font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 500; color: var(--ciruela); text-decoration: none; white-space: nowrap; }
   .menu-logo em { font-style: italic; color: var(--rosa); }
   .menu-links { display: flex; align-items: center; gap: 26px; list-style: none; margin: 0; padding: 0; }
@@ -429,7 +434,7 @@
   .menu.abierto .menu-boton span:nth-child(1) { top: 20.5px; transform: rotate(45deg); }
   .menu.abierto .menu-boton span:nth-child(2) { opacity: 0; }
   .menu.abierto .menu-boton span:nth-child(3) { top: 20.5px; transform: rotate(-45deg); }
-  @media (max-width: 860px) {
+  @media (max-width: 1080px) {
     .menu-in { height: 58px; padding: 0 20px; }
     .menu-boton { display: block; }
     .menu-links { position: absolute; top: 58px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--marfil); border-bottom: 1px solid rgba(61,44,58,.12); padding: 6px 20px 20px; box-shadow: 0 14px 30px rgba(61,44,58,.10); display: none; }
@@ -442,7 +447,7 @@
     .menu-links a.menu-cta { text-align: center; padding: 15px; }
   }
 
-  @media (max-width: 860px) { .tabs-bar { top: 58px; } }
+  @media (max-width: 1080px) { .tabs-bar { top: 58px; } }
   #reinicia-tu-imagen, #proceso, #contacto, #presencia-que-comunica, .tabs-bar { scroll-margin-top: 124px; }
 
   /* Títulos en Montserrat Bold */
@@ -456,8 +461,8 @@
   .menu-logo { display:flex; align-items:center; line-height:0; text-decoration:none; }
   .menu-logo img { height:50px; width:auto; display:block; }
   .menu-links a { white-space:nowrap; }
-  @media (min-width:861px) and (max-width:1180px){ .menu-links { gap:18px !important; } .menu-links a { font-size:12px !important; letter-spacing:.08em !important; } .menu-logo img { height:42px; } }
-  @media (max-width:860px){ .menu-logo img { height:44px; } }
+  @media (min-width:1081px) and (max-width:1250px){ .menu-links { gap:18px !important; } .menu-links a { font-size:12px !important; letter-spacing:.08em !important; } .menu-logo img { height:42px; } }
+  @media (max-width:1080px){ .menu-logo img { height:44px; } }
 </style>
 </head>
 <body>
@@ -472,6 +477,7 @@
       <li><a href="#proceso" data-ir="proceso">Cómo trabajo</a></li>
       <li><a href="#empresas" data-ir="empresas">Empresas</a></li>
       <li><a href="/test/">Test de imagen</a></li>
+      <li><a href="estudio.html">Estudio de color</a></li>
       <li><a href="/el-placer-de-vestirte/">Taller</a></li>
       <li><a class="menu-cta" data-agenda href="https://calendar.app.google/yNoJ4pDUQ7yZNKkE8" target="_blank" rel="noopener">Agenda tu cita</a></li>
     </ul>
@@ -586,6 +592,15 @@
         <div class="paso"><span class="punto"></span><div><h3>Sostener</h3><p>Acompañamiento para que el cambio se quede.</p></div></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="banner-estudio claro">
+  <div class="wrap">
+    <span class="nuevo">Estudio de color · Gratis</span>
+    <h2>Tu estudio de color <em>online</em></h2>
+    <p>Sube tu foto y prueba más de 70 tonos sobre ti. Descubre cuáles te iluminan, desde tu celular y en un minuto.</p>
+    <a class="btn btn-solid" href="estudio.html">Probar ahora</a>
   </div>
 </section>
 
@@ -739,7 +754,7 @@
 
 <footer>
   <div class="wrap">
-    Tati González · Coaching de Imagen · Medellín, Colombia · <a href="/test/">Test de imagen</a> · <a href="https://www.instagram.com/tati.imagen/" target="_blank" rel="noopener">@tati.imagen</a> · <a href="https://wa.me/573176912708" target="_blank" rel="noopener">+57 317 691 2708</a> · <a href="mailto:gonzaltatiana@gmail.com">gonzaltatiana@gmail.com</a>
+    Tati González · Coaching de Imagen · Medellín, Colombia · <a href="/test/">Test de imagen</a> · <a href="estudio.html">Estudio de color</a> · <a href="https://www.instagram.com/tati.imagen/" target="_blank" rel="noopener">@tati.imagen</a> · <a href="https://wa.me/573176912708" target="_blank" rel="noopener">+57 317 691 2708</a> · <a href="mailto:gonzaltatiana@gmail.com">gonzaltatiana@gmail.com</a>
   </div>
 </footer>
 
