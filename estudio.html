@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Tu Estudio de Color Online — Tati González</title>
-<meta name="description" content="Sube tu foto y prueba más de 70 tonos sobre ti, como en una sesión de colorimetría. Descubre qué colores te iluminan. Gratis, desde tu celular, tu foto nunca sale de tu dispositivo.">
+<meta name="description" content="Sube tu foto, prueba más de 70 tonos sobre ti y recibe un diagnóstico inicial de los colores que te iluminan. Gratis y desde tu celular.">
 <link rel="canonical" href="https://www.tatigonzalez.com/estudio.html">
 <meta property="og:title" content="Tu Estudio de Color Online — Tati González">
 <meta property="og:description" content="Prueba más de 70 tonos sobre tu propia foto y descubre qué colores te iluminan.">
@@ -190,6 +190,38 @@
   .rg-error{color:#8E1B2F;font-size:13px;min-height:1.2em;margin:6px 0}
   .rg-caja .fila{display:flex;gap:10px;flex-wrap:wrap}
 
+  .rg-caja .fila .btn-carga:first-child{flex:1}
+  .registro{overflow:auto}
+
+  /* Diagnóstico */
+  .guia{text-align:center;font-size:14.5px;color:var(--grafito);margin-top:20px}
+  .guia.falta{color:#8E1B2F}
+  .guia + .acciones{margin-top:12px}
+  .diag{display:none;max-width:640px;margin:34px auto 0;padding-top:34px;border-top:1px solid rgba(61,44,58,.14);scroll-margin-top:70px}
+  .diag.ver{display:block}
+  .diag:focus{outline:none}
+  .diag h2{margin-bottom:14px}
+  .diag p{color:var(--grafito);margin-bottom:12px}
+  .diag .muestras{display:flex;gap:6px;margin:0 0 18px}
+  .diag .muestras i{flex:1;max-width:70px;height:34px;border-radius:5px;border:1px solid rgba(61,44,58,.12)}
+  .diag .nota{font-size:14.5px;border-left:2px solid var(--rosa);padding-left:14px}
+  .caja-cita{background:var(--ciruela);border-radius:8px;padding:28px 24px;margin:26px 0;text-align:center}
+  .diag .caja-cita p{color:var(--marfil);font-size:18px;max-width:460px;margin:0 auto 20px}
+  .caja-cita .btn{background:var(--rosa);border-color:var(--rosa);color:var(--ciruela)}
+  .caja-cita .btn:hover{background:var(--marfil);border-color:var(--marfil);color:var(--ciruela)}
+  .caja-cita small{display:block;margin-top:14px;font-size:14px;color:var(--marfil);opacity:.85}
+  .caja-com{background:var(--blanco);border:1px solid rgba(61,44,58,.14);border-radius:8px;padding:26px 24px;text-align:center}
+  .caja-com h3{font-size:21px;margin-bottom:8px}
+  .caja-com p{max-width:420px;margin:0 auto 18px}
+  .btn-wa,.btn-wa:hover{background:#12804A;border-color:#12804A;color:#fff}
+  .btn-wa:hover{background:#0D6338}
+  .agenda{width:min(1000px,calc(100vw - 48px));height:min(760px,calc(100vh - 48px));max-width:none;max-height:none;margin:auto;border:none;border-radius:6px;background:var(--blanco);overflow:hidden}
+  .agenda::backdrop{background:rgba(61,44,58,.62)}
+  .agenda-in{display:flex;flex-direction:column;height:100%}
+  .agenda-barra{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 24px;background:var(--marfil);border-bottom:1px solid rgba(61,44,58,.14);font-weight:500}
+  .agenda-x{width:44px;height:44px;background:none;border:none;font-size:28px;line-height:1;color:var(--ciruela);cursor:pointer}
+  .agenda iframe{flex:1;width:100%;border:0}
+
   /* ---------- Menú ---------- */
   .menu { position: sticky; top: 0; z-index: 80; background: rgba(247,244,239,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(61,44,58,.10); }
   .menu-in { max-width: 1240px; margin: 0 auto; padding: 0 28px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -249,7 +281,7 @@
       <li><a href="/test/">Test de imagen</a></li>
       <li><a href="estudio.html" class="actual">Estudio de color</a></li>
       <li><a href="/el-placer-de-vestirte/">Taller</a></li>
-      <li><a class="menu-cta" href="https://calendar.app.google/yNoJ4pDUQ7yZNKkE8" target="_blank" rel="noopener">Agenda tu cita</a></li>
+      <li><a class="menu-cta" data-agenda href="https://calendar.app.google/yNoJ4pDUQ7yZNKkE8" target="_blank" rel="noopener">Agenda tu cita</a></li>
     </ul>
   </div>
 </nav>
@@ -260,7 +292,7 @@
   <section class="intro">
     <div class="eyebrow">Experiencia gratuita</div>
     <h1>Tu estudio de color <em>online</em></h1>
-    <p>Sube una foto tuya y prueba más de 70 tonos sobre ti, como los paños de una sesión de colorimetría real. Fíjate cuáles te iluminan el rostro… y cuáles te apagan.</p>
+    <p>Sube una foto tuya y prueba más de 70 tonos sobre ti. Marca con ♡ los que te iluminan el rostro y recibe al final un diagnóstico inicial de tus colores.</p>
     <div class="privacidad">🔒 La prueba instantánea ocurre en tu celular. Solo si eliges la versión con IA, tu foto se procesa con Google y no se guarda</div>
   </section>
 
@@ -281,21 +313,31 @@
     </div>
   </div>
   <input type="file" id="archivo" accept="image/*" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0">
-  <div class="registro" id="registro">
+  <div class="registro" id="avisoIA" role="dialog" aria-modal="true" aria-labelledby="iaTit">
     <div class="rg-caja">
-      <h3>Antes de tu prueba con IA</h3>
-      <p>Déjanos tus datos para enviarte tu resultado y recomendaciones de Tati.</p>
-      <input id="rgNombre" type="text" placeholder="Nombre" autocomplete="name">
-      <input id="rgCiudad" type="text" placeholder="Ciudad" autocomplete="address-level2">
-      <input id="rgCorreo" type="email" placeholder="Correo" autocomplete="email">
-      <input id="rgTel" type="tel" placeholder="Teléfono / WhatsApp" autocomplete="tel">
-      <label class="rg-check"><input id="rgAutoriza" type="checkbox"> Autorizo a Tati González a tratar mis datos para contactarme sobre sus servicios, conforme a la Ley 1581 de 2012.</label>
-      <div class="rg-error" id="rgError"></div>
+      <h3 id="iaTit">Tu foto se procesa con Google</h3>
+      <p>Para crear el paño realista, tu foto se envía a la inteligencia artificial de Google. Nosotros no la guardamos.</p>
       <div class="fila">
-        <button type="button" class="btn-carga" id="rgEnviar">Continuar</button>
-        <button type="button" class="btn-carga sec" id="rgCancelar">Cancelar</button>
+        <button type="button" class="btn-carga" id="iaAceptar">Acepto, continuar</button>
+        <button type="button" class="btn-carga sec" id="iaCancelar">Cancelar</button>
       </div>
     </div>
+  </div>
+  <div class="registro" id="registro" role="dialog" aria-modal="true" aria-labelledby="rgTit">
+    <form class="rg-caja" id="rgForm" novalidate>
+      <div class="eyebrow">Último paso</div>
+      <h3 id="rgTit">Tu diagnóstico está listo</h3>
+      <p>Déjame tus datos para mostrártelo.</p>
+      <input id="rgNombre" type="text" placeholder="Nombre" aria-label="Nombre" autocomplete="name">
+      <input id="rgCorreo" type="email" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email">
+      <input id="rgTel" type="tel" placeholder="WhatsApp (opcional)" aria-label="WhatsApp, opcional" autocomplete="tel">
+      <label class="rg-check"><input id="rgAutoriza" type="checkbox"> Autorizo a Tati González a tratar mis datos para registrar mi diagnóstico y contactarme sobre mi resultado y sus servicios, conforme a la Ley 1581 de 2012.</label>
+      <div class="rg-error" id="rgError" role="alert"></div>
+      <div class="fila">
+        <button type="submit" class="btn-carga">Ver mi diagnóstico</button>
+        <button type="button" class="btn-carga sec" id="rgCancelar">Volver</button>
+      </div>
+    </form>
   </div>
   <div class="webcam" id="webcam">
     <video id="webcamVideo" autoplay playsinline muted></video>
@@ -347,9 +389,13 @@
       <div class="fav-chips" id="favChips"></div>
     </div>
 
+    <p class="guia" id="guia" role="status">Marca con ♡ al menos 3 tonos que te iluminen.</p>
     <div class="acciones">
-      <button class="btn btn-solid" id="descargar">Descargar mi resultado</button>
+      <button class="btn btn-solid" id="verDiag">Ver mi diagnóstico</button>
+      <button class="btn" id="descargar">Descargar mi foto</button>
     </div>
+
+    <section class="diag" id="diag" tabindex="-1" aria-live="polite"></section>
   </div>
 </div>
 
@@ -371,12 +417,18 @@
 <section class="cta-final">
   <h2>¿Notaste que unos tonos te iluminan y otros <em>te apagan?</em></h2>
   <p>El color es una parte de tu imagen. En Reinicia tu imagen, mi acompañamiento 1 a 1 de 8 semanas, construimos una imagen que se sienta como tú.</p>
-  <a class="btn" href="/#reinicia-tu-imagen">Conoce Reinicia tu imagen</a>
+  <a class="btn" data-agenda href="https://calendar.app.google/yNoJ4pDUQ7yZNKkE8" target="_blank" rel="noopener">Agenda tu cita</a>
 </section>
 
 <footer>
   Tati González · Coaching de Imagen · Medellín · <a href="/">www.tatigonzalez.com</a>
 </footer>
+
+<dialog class="agenda" id="agenda" aria-labelledby="agendaTit">
+  <div class="agenda-in">
+    <div class="agenda-barra"><span id="agendaTit">Agenda tu cita con Tati</span><button class="agenda-x" id="agendaX" type="button" aria-label="Cerrar">×</button></div>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -391,6 +443,18 @@
     'Neutros':   [['Blanco puro','#F5F5F5'],['Marfil','#F0EAD9'],['Gris perla','#C9C9C9'],['Gris carbón','#4A4A4A'],['Negro','#1C1C1C'],['Beige','#D9C7A7'],['Greige','#B7AC9E'],['Crudo','#E8E0CE']],
     'Tierras':   [['Camel','#B98A4E'],['Chocolate','#5C4030'],['Café','#7B5B3A'],['Arena','#D9BC8F'],['Taupe','#8C7B6B'],['Caramelo','#B87333'],['Nuez','#8A6E4B'],['Cacao','#4A3325']],
     'Morados':   [['Lavanda','#B7A8D0'],['Berenjena','#4A2C4A'],['Violeta','#7A4E9E'],['Lila','#C8B4D8'],['Ciruela','#6B3A5B'],['Uva','#5B2A6E'],['Orquídea','#B565A7'],['Amatista','#8E6BA8']]
+  };
+
+  // Estación a la que se acerca cada tono, en el mismo orden de FAMILIAS: O otoño, I invierno, P primavera, V verano
+  var ESTACION = {
+    'Verdes':'OOIVPIOV', 'Azules':'IIVVOPVI', 'Rosas':'VIVIVPPI', 'Rojos':'IIOIOVIP', 'Naranjas':'OPPOPPOP',
+    'Amarillos':'POPOPOPO', 'Neutros':'IPVIIOVP', 'Tierras':'OOOPVOOO', 'Morados':'VIIVVIVV'
+  };
+  var DIAGNOSTICO = {
+    O:{nombre:'Otoño',     txt:'Los tonos que marcaste son sobre todo de una gama cálida y profunda: tierras, mostazas, verdes oliva, terracotas.'},
+    I:{nombre:'Invierno',  txt:'Los tonos que marcaste son sobre todo de una gama fría e intensa: tonos joya, contrastes fuertes, blanco puro y negro.'},
+    P:{nombre:'Primavera', txt:'Los tonos que marcaste son sobre todo de una gama cálida y luminosa: corales, amarillos claros, verdes frescos.'},
+    V:{nombre:'Verano',    txt:'Los tonos que marcaste son sobre todo de una gama fría y suave: empolvados, lavandas, rosas grisáceos, azules niebla.'}
   };
 
   // ══ Estado ══
@@ -762,27 +826,91 @@
     try{ fetch(HOJA_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos)}); }catch(e){}
   }
   function miRegistro(){ try{ return JSON.parse(localStorage.getItem('tg-registro')||'null'); }catch(e){ return null; } }
-  var elReg=document.getElementById('registro');
-  function abrirRegistro(){ elReg.classList.add('ver'); document.getElementById('rgNombre').focus(); }
-  document.getElementById('rgCancelar').addEventListener('click', function(){ elReg.classList.remove('ver'); });
-  document.getElementById('rgEnviar').addEventListener('click', function(){
-    var v=function(id){ return document.getElementById(id).value.trim(); };
-    var datos={tipo:'registro', nombre:v('rgNombre'), ciudad:v('rgCiudad'), correo:v('rgCorreo').toLowerCase(),
-               telefono:v('rgTel'), autoriza:document.getElementById('rgAutoriza').checked};
-    var err='';
-    if(datos.nombre.length<2) err='Escribe tu nombre.';
-    else if(datos.ciudad.length<2) err='Escribe tu ciudad.';
-    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(datos.correo)) err='Revisa tu correo.';
-    else if(datos.telefono.replace(/\D/g,'').length<7) err='Revisa tu teléfono.';
-    else if(!datos.autoriza) err='Necesitamos tu autorización para continuar.';
-    var elE=document.getElementById('rgError');
-    if(err){ elE.textContent=err; return; }
-    elE.textContent='';
-    enviarHoja(datos);
-    try{ localStorage.setItem('tg-registro', JSON.stringify({nombre:datos.nombre, correo:datos.correo})); }catch(e){}
-    elReg.classList.remove('ver');
-    btnIA.click();
+  var registro = miRegistro(), aceptoIA = false, enviado = '';
+
+  // Antes de la primera prueba con IA: aviso de que la foto va a Google
+  var elAviso=document.getElementById('avisoIA');
+  document.getElementById('iaCancelar').addEventListener('click', function(){ elAviso.classList.remove('ver'); });
+  document.getElementById('iaAceptar').addEventListener('click', function(){ aceptoIA=true; elAviso.classList.remove('ver'); btnIA.click(); });
+
+  // ══ Diagnóstico: sale de los favoritos. Los datos se piden al final y una sola vez ══
+  var elReg=document.getElementById('registro'), elDiag=document.getElementById('diag'), elGuia=document.getElementById('guia');
+  function estacionDe(hex){
+    for(var f in FAMILIAS) for(var i=0;i<FAMILIAS[f].length;i++) if(FAMILIAS[f][i][1]===hex) return ESTACION[f][i];
+  }
+  // Estaciones con más favoritos; si hay empate devuelve todas las que empatan
+  function diagnosticar(){
+    var n={O:0,I:0,P:0,V:0};
+    favs.forEach(function(f){ n[estacionDe(f[1])]++; });
+    var max=Math.max(n.O,n.I,n.P,n.V);
+    return 'OIPV'.split('').filter(function(k){ return n[k]===max; });
+  }
+  function unir(l){ return l.length<2 ? l[0] : l.slice(0,-1).join(', ')+(/^I/.test(l[l.length-1])?' e ':' y ')+l[l.length-1]; }
+  function mostrarDiagnostico(){
+    var g=diagnosticar(), nombres=unir(g.map(function(k){ return DIAGNOSTICO[k].nombre; }));
+    var tonos=favs.map(function(f){ return f[0]; }).join(', ');
+    elDiag.innerHTML='<div class="eyebrow">Tu diagnóstico inicial</div>'+
+      '<h2>'+(g.length===1 ? 'Tus colores se acercan a '+nombres : 'Tus colores se mueven entre '+nombres)+'</h2>'+
+      '<div class="muestras" aria-hidden="true">'+favs.slice(0,8).map(function(f){ return '<i style="background:'+f[1]+'"></i>'; }).join('')+'</div>'+
+      (g.length===1 ? '<p>'+DIAGNOSTICO[g[0]].txt+'</p>' : '<p>Marcaste tonos de gamas distintas en la misma medida. Es una buena pista para mirar con calma cuáles te iluminan de verdad.</p>')+
+      '<p class="nota">Es una orientación a partir de los '+favs.length+' tonos que marcaste. Tu estación depende también del subtono de tu piel, tus ojos y tu cabello.</p>'+
+      '<div class="caja-cita"><p>En una cita 1 a 1 miramos qué dicen tus colores de ti y cómo llevarlos a tu imagen.</p>'+
+      '<a class="btn" data-agenda href="https://calendar.app.google/yNoJ4pDUQ7yZNKkE8" target="_blank" rel="noopener">Agenda tu cita</a><small>30 minutos conmigo, por Google Meet</small></div>'+
+      '<div class="caja-com"><h3>Entra a mi comunidad de WhatsApp</h3><p>Sigamos conversando sobre tu imagen, más allá de este resultado.</p>'+
+      '<a class="btn btn-wa" href="https://chat.whatsapp.com/E1O5ar9eFclEpqHE7tcX1H" target="_blank" rel="noopener">Entrar a la comunidad</a></div>';
+    elDiag.classList.add('ver');
+    elDiag.focus({preventScroll:true}); elDiag.scrollIntoView({behavior:'smooth', block:'start'});
+    if(enviado!==tonos){   // no repite el envío si vuelve a tocar el botón con los mismos tonos
+      enviado=tonos;
+      enviarHoja({tipo:'diagnostico', origen:'Estudio de color', nombre:registro.nombre, correo:registro.correo,
+                  telefono:registro.telefono||'', autoriza:true, resultado:nombres, respuestas:tonos});
+    }
+  }
+  document.getElementById('verDiag').addEventListener('click', function(){
+    elGuia.classList.toggle('falta', favs.length<3);
+    if(favs.length<3){ elGuia.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    if(registro){ mostrarDiagnostico(); return; }
+    elReg.classList.add('ver'); document.getElementById('rgNombre').focus();
   });
+  document.getElementById('rgCancelar').addEventListener('click', function(){ elReg.classList.remove('ver'); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ elReg.classList.remove('ver'); elAviso.classList.remove('ver'); } });
+  document.getElementById('rgForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var c=function(id){ return document.getElementById(id); }, falta=null;
+    var nombre=c('rgNombre').value.trim(), correo=c('rgCorreo').value.trim().toLowerCase(), tel=c('rgTel').value.trim();
+    if(nombre.length<2) falta=['rgNombre','Escribe tu nombre.'];
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) falta=['rgCorreo','Revisa tu correo.'];
+    else if(tel && tel.replace(/\D/g,'').length<7) falta=['rgTel','Revisa tu número de WhatsApp o déjalo vacío.'];
+    else if(!c('rgAutoriza').checked) falta=['rgAutoriza','Marca la autorización para ver tu diagnóstico.'];
+    c('rgError').textContent = falta ? falta[1] : '';
+    if(falta){ c(falta[0]).focus(); return; }
+    registro={nombre:nombre, correo:correo, telefono:tel};
+    try{ localStorage.setItem('tg-registro', JSON.stringify(registro)); }catch(x){}
+    elReg.classList.remove('ver');
+    mostrarDiagnostico();
+  });
+
+  // Agenda: en computador se abre encima de la página; en celular el enlace abre Google Calendar
+  (function(){
+    var URL_AGENDA='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3H7MIFjVsFwIBZqo6KvTpEwxf8ANr9DpGpTNHF05LciuUUuDlLyBGd57D7KHmaXsgWzBkrRMot?gv=true';
+    var d=document.getElementById('agenda');
+    if(!d.showModal) return;
+    document.addEventListener('click', function(e){
+      if(!e.target.closest || !e.target.closest('[data-agenda]')) return;
+      if(e.ctrlKey||e.metaKey||e.shiftKey||!window.matchMedia('(min-width: 861px) and (min-height: 600px)').matches) return;
+      e.preventDefault();
+      if(!d.querySelector('iframe')){
+        var f=document.createElement('iframe');
+        f.title='Calendario para agendar tu cita con Tati'; f.src=URL_AGENDA;
+        d.firstElementChild.appendChild(f);
+      }
+      document.documentElement.style.overflow='hidden';
+      d.showModal();
+    });
+    document.getElementById('agendaX').addEventListener('click', function(){ d.close(); });
+    d.addEventListener('click', function(e){ if(e.target===d) d.close(); });
+    d.addEventListener('close', function(){ document.documentElement.style.overflow=''; });
+  })();
 
   btnIA.addEventListener('click', function(){
     if(modoIA){ // volver a instantánea
@@ -791,8 +919,7 @@
       btnIA.classList.remove('sec'); estadoIA(''); pintarTodo(); return;
     }
     if(ia){ activarIA(); return; }
-    var reg=miRegistro();
-    if(!reg){ abrirRegistro(); return; }
+    if(!aceptoIA){ elAviso.classList.add('ver'); document.getElementById('iaAceptar').focus(); return; }
     btnIA.disabled=true; elCarga.classList.add('ver'); estadoIA('');
     var ctrl=('AbortController' in window)? new AbortController():null;
     var tm=setTimeout(function(){ if(ctrl) ctrl.abort(); }, 70000);
@@ -810,7 +937,7 @@
       var p=prepararIA(im);
       if(!p) throw new Error('La IA no logró colocar el paño en esta foto. Prueba con una foto de frente, con los hombros visibles.');
       ia=p; iaCache={};
-      enviarHoja({tipo:'uso', correo:reg.correo, accion:'Generación IA'});
+      enviarHoja({tipo:'uso', correo:registro ? registro.correo : 'sin registro', accion:'Generación IA'});
       activarIA();
     })
     .catch(function(e){
@@ -926,6 +1053,8 @@
   function renderFavs(){
     var caja = document.getElementById('cajaFavs'), chips = document.getElementById('favChips');
     caja.classList.toggle('hay', favs.length>0);
+    elGuia.classList.remove('falta');
+    elGuia.textContent = favs.length<3 ? 'Marca con ♡ al menos 3 tonos que te iluminen'+(favs.length ? ': llevas '+favs.length+'.' : '.') : 'Ya puedes ver tu diagnóstico. Entre más tonos marques, más claro el resultado.';
     chips.innerHTML='';
     ['A','B'].forEach(function(c){
       var hex = c==='A'? colorA : colorB;
@@ -967,7 +1096,7 @@
     o.fillText(nombreA||'', pad+W/2, cab+H+34);
     if(n===2) o.fillText(nombreB||'', pad*2+W+W/2, cab+H+34);
     o.font = '15px sans-serif'; o.fillStyle = '#6B6461';
-    o.fillText('Descubre tu paleta completa en www.tatigonzalez.com', out.width/2, out.height-18);
+    o.fillText('Descubre tus colores en www.tatigonzalez.com', out.width/2, out.height-18);
     out.toBlob(function(blob){
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
