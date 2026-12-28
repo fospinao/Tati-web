@@ -325,7 +325,7 @@
   </div>
   <div class="registro" id="registro" role="dialog" aria-modal="true" aria-labelledby="rgTit">
     <form class="rg-caja" id="rgForm" novalidate>
-      <div class="eyebrow">Último paso</div>
+      <div class="eyebrow" id="rgEti">Último paso</div>
       <h3 id="rgTit">Tu diagnóstico está listo</h3>
       <p id="rgTexto">Déjame tus datos para mostrártelo.</p>
       <input id="rgNombre" type="text" placeholder="Nombre" aria-label="Nombre" autocomplete="name">
@@ -836,6 +836,7 @@
   function abrirDatos(porTope){
     pideSeguirIA = porTope;
     var listo = favs.length>=3;
+    document.getElementById('rgEti').textContent = porTope ? 'Prueba con IA' : 'Último paso';
     document.getElementById('rgTit').textContent = porTope ? 'Ya usaste tus '+TOPE_IA+' pruebas con IA' : 'Tu diagnóstico está listo';
     document.getElementById('rgTexto').textContent = !porTope ? 'Déjame tus datos para mostrártelo.' :
       listo ? 'Déjame tus datos para ver tu diagnóstico y seguir probando.' : 'Déjame tus datos para seguir probando.';
