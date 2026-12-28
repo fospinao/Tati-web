@@ -22,7 +22,7 @@
     '.ag-cuerpo{overflow:auto;padding:24px 24px 28px;overscroll-behavior:contain}' +
     '.ag.calendario .ag-cuerpo{flex:1;padding:0;overflow:hidden}' +
     '.ag iframe{display:block;width:100%;height:100%;border:0}' +
-    '.ag h2{font:700 25px/1.2 Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 20px;color:#3D2C3A}' +
+    '.ag h2{font:700 25px/1.2 Montserrat,sans-serif!important;letter-spacing:-.02em;margin:0 0 20px;color:#3D2C3A}' +
     '.ag p{margin:0 0 18px;color:#6B6461;font-size:16.5px}' +
     '.ag fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}' +
     '.ag legend{padding:0;margin:0 0 10px;font-weight:500;color:#3D2C3A}' +
