@@ -350,6 +350,15 @@
   .agenda-x:focus-visible { outline: 2px solid var(--oro); }
   .agenda iframe { flex: 1; width: 100%; border: 0; }
 
+  /* Invitación al test de imagen */
+  .invita { width: min(440px, calc(100vw - 40px)); margin: auto; padding: 38px 30px 24px; border: none; border-radius: 8px; background: var(--marfil); color: var(--ciruela); text-align: center; }
+  .invita::backdrop { background: rgba(61,44,58,.6); }
+  .invita h2 { font-size: 26px !important; margin-bottom: 12px; }
+  .invita p { color: var(--grafito); margin-bottom: 22px; }
+  .invita .btn { display: block; }
+  .invita-no { background: none; border: 0; font: 400 14.5px 'Jost', sans-serif; color: var(--grafito); text-decoration: underline; cursor: pointer; padding: 14px 10px 6px; }
+  .invita-no:focus-visible { outline: 2px solid var(--oro); }
+
   /* ---------- Programa Presencia que comunica ---------- */
   .pqc { background: var(--marfil); padding-bottom: 40px; }
   .pqc-cabeza { text-align: center; max-width: 720px; margin: 0 auto 40px; }
@@ -793,6 +802,35 @@
     Tati González · Coaching de Imagen · Medellín, Colombia · <a href="estudio.html">Estudio de color</a> · <a href="https://www.instagram.com/tati.imagen/" target="_blank" rel="noopener">@tati.imagen</a> · <a href="https://wa.me/573176912708" target="_blank" rel="noopener">+57 317 691 2708</a> · <a href="mailto:gonzaltatiana@gmail.com">gonzaltatiana@gmail.com</a>
   </div>
 </footer>
+
+<!-- Invitación al test: a los 25 segundos, una vez por persona -->
+<dialog class="invita" id="invita" aria-labelledby="invitaTit">
+  <div class="section-label">Test de imagen</div>
+  <h2 id="invitaTit">¿Tu imagen actual refleja quién eres hoy?</h2>
+  <p>Descúbrelo en seis preguntas. El resultado sale al instante.</p>
+  <a class="btn btn-solid" href="/test/">Hacer el test</a>
+  <button class="invita-no" id="invitaNo" type="button">Ahora no</button>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('invita'), K='test-imagen-invitacion';
+  if(!d.showModal) return;
+  try{ if(localStorage.getItem(K)) return; }catch(e){ return; }
+  function ocupada(){
+    var pv=document.getElementById('pv');
+    return document.hidden || document.querySelector('dialog[open]') || (pv && !pv.hidden) ||
+      document.getElementById('menu').classList.contains('abierto') || !document.getElementById('panel-ti').classList.contains('activa');
+  }
+  function invitar(){
+    if(ocupada()){ setTimeout(invitar,5000); return; }
+    try{ localStorage.setItem(K,'1'); }catch(e){}
+    d.showModal();
+  }
+  setTimeout(invitar,25000);
+  document.getElementById('invitaNo').addEventListener('click',function(){ d.close(); });
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+</script>
 
 <!-- Agenda de Reinicia tu imagen: en computador se abre encima de la página; en celular el enlace abre Google Calendar -->
 <dialog class="agenda" id="agenda" aria-labelledby="agendaTit">
