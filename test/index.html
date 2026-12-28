@@ -102,7 +102,7 @@
 
   var COMUNIDAD = 'https://chat.whatsapp.com/E1O5ar9eFclEpqHE7tcX1H';
 
-  // Misma hoja de registros del estudio y los talleres; guarda en la pestaña "Test"
+  // Misma hoja de registros del estudio y los talleres; guarda en la pestaña "Diagnósticos"
   var HOJA_URL = 'https://script.google.com/macros/s/AKfycbwVsb_S0zJgqTh1JYa85V4mBh2N6E90YPHu6g-HZP3gPFdKEgQDb9IwlbGRx8jSEZv2/exec';
 
   // Preguntas y resultados: textos de Tati (test original en Tally)
@@ -227,7 +227,7 @@
       f('fError').textContent = falta ? falta[1] : '';
       if (falta) { f(falta[0]).focus(); return; }
       registrada = true;
-      guardar({ tipo: 'test', nombre: n, correo: c, telefono: t, autoriza: true,
+      guardar({ tipo: 'diagnostico', origen: 'Test de imagen', nombre: n, correo: c, telefono: t, autoriza: true,
         resultado: (k === 'E' ? 'Empate' : k) + ' · ' + RESULTADOS[k].tit,
         respuestas: resp.map(function (x) { return 'ABCD'[x]; }).join(' ') });
       resultado(k);
