@@ -331,6 +331,25 @@
   .banner-estudio .btn-solid{background:var(--rosa);border-color:var(--rosa)}
   .banner-estudio .btn-solid:hover{background:var(--oro);border-color:var(--oro)}
 
+  /* ---------- Reinicia tu imagen + agenda ---------- */
+  .reinicia { background: var(--blanco); }
+  .reinicia .dos-col { isolation: isolate; }
+  .reinicia .foto img { object-position: center 18%; }
+  .reinicia p { color: var(--grafito); max-width: 460px; }
+  .reinicia p + p { margin-top: 14px; }
+  .reinicia strong { color: var(--ciruela); font-weight: 500; }
+  .reinicia-cta { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .reinicia .reinicia-nota { margin-top: 16px; font-size: 14px; }
+  #reinicia-tu-imagen { scroll-margin-top: 124px; }
+  @media (max-width: 760px) { .reinicia-cta .btn { width: 100%; text-align: center; } }
+  .agenda { width: min(1000px, calc(100vw - 48px)); height: min(760px, calc(100vh - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; border: none; border-radius: 6px; background: var(--blanco); overflow: hidden; }
+  .agenda::backdrop { background: rgba(61,44,58,.62); }
+  .agenda-in { display: flex; flex-direction: column; height: 100%; }
+  .agenda-barra { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 24px; background: var(--marfil); border-bottom: 1px solid rgba(61,44,58,.14); font-weight: 500; }
+  .agenda-x { width: 44px; height: 44px; background: none; border: none; font-size: 28px; line-height: 1; color: var(--ciruela); cursor: pointer; }
+  .agenda-x:focus-visible { outline: 2px solid var(--oro); }
+  .agenda iframe { flex: 1; width: 100%; border: 0; }
+
   /* ---------- Programa Presencia que comunica ---------- */
   .pqc { background: var(--marfil); padding-bottom: 40px; }
   .pqc-cabeza { text-align: center; max-width: 720px; margin: 0 auto 40px; }
@@ -514,6 +533,23 @@
       <p>La asesoría transforma lo externo: colores, siluetas, clóset. El <strong>coaching de imagen</strong> trabaja identidad, cuerpo y apariencia como un solo sistema.</p>
       <p>Por eso mi trabajo empieza en quién eres, no en qué te pones.</p>
     </div>
+  </div>
+</section>
+
+<section class="reinicia" id="reinicia-tu-imagen">
+  <div class="wrap dos-col">
+    <div>
+      <div class="section-label">Programa de 8 semanas</div>
+      <h2>Reinicia tu imagen</h2>
+      <p>Mi programa completo de acompañamiento en coaching de imagen: <strong>8 semanas para construir una imagen que se sienta como tú.</strong></p>
+      <p>Agenda una cita virtual conmigo. Te cuento a fondo de qué se trata y decides si es el acompañamiento que necesitas.</p>
+      <div class="reinicia-cta">
+        <a class="btn btn-solid" id="agendarReinicia" href="https://calendar.app.google/yNoJ4pDUQ7yZNKkE8" target="_blank" rel="noopener">Agenda tu cita</a>
+        <a class="btn btn-line" href="https://wa.me/573176912708?text=Hola%20Tati%2C%20me%20interesa%20el%20programa%20Reinicia%20tu%20imagen.%20%C2%BFMe%20cuentas%20c%C3%B3mo%20funciona%3F" target="_blank" rel="noopener">Prefiero WhatsApp</a>
+      </div>
+      <p class="reinicia-nota">Elige el día y la hora. La cita es por Google Meet.</p>
+    </div>
+    <div class="foto"><img src="assets/tati-perchero.jpg" alt="Tati González, coach de imagen, en su estudio" loading="lazy"></div>
   </div>
 </section>
 
@@ -758,6 +794,35 @@
   </div>
 </footer>
 
+<!-- Agenda de Reinicia tu imagen: en computador se abre encima de la página; en celular el enlace abre Google Calendar -->
+<dialog class="agenda" id="agenda" aria-labelledby="agendaTit">
+  <div class="agenda-in">
+    <div class="agenda-barra"><span id="agendaTit">Agenda tu cita con Tati</span><button class="agenda-x" id="agendaX" type="button" aria-label="Cerrar">×</button></div>
+  </div>
+</dialog>
+<script>
+(function(){
+  var URL_AGENDA='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3H7MIFjVsFwIBZqo6KvTpEwxf8ANr9DpGpTNHF05LciuUUuDlLyBGd57D7KHmaXsgWzBkrRMot?gv=true';
+  var d=document.getElementById('agenda'), b=document.getElementById('agendarReinicia');
+  if(!d.showModal) return;
+  function soltar(){ document.documentElement.style.overflow=''; }
+  b.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||!window.matchMedia('(min-width: 861px) and (min-height: 600px)').matches) return;
+    e.preventDefault();
+    if(!d.querySelector('iframe')){
+      var f=document.createElement('iframe');
+      f.title='Calendario para agendar tu cita con Tati'; f.src=URL_AGENDA;
+      d.firstElementChild.appendChild(f);
+    }
+    document.documentElement.style.overflow='hidden';
+    d.showModal();
+  });
+  document.getElementById('agendaX').addEventListener('click',function(){ d.close(); });
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  d.addEventListener('close',soltar);
+})();
+</script>
+
 <script>
   function mostrarTab(cual, sinDesplazar) {
     document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('activa'); });
@@ -772,7 +837,7 @@
 <script>
   (function(){
     var sel = ['.section-label','h1','h2','.hero .sub','.credencial','.paleta','.hero-cta',
-               '.manifiesto blockquote','.manifiesto p','.senal','.diferencia p',
+               '.manifiesto blockquote','.manifiesto p','.senal','.diferencia p','.reinicia p','.reinicia-cta',
                '.servicio','.paso','.b2b-card','.b2b-hero p','.b2b-galeria img',
                '.contacto p','.contacto .btn','.foto','.b2b-cta .btn','.pqc-cabeza p','.pqc-alianza','.pqc-problema h3','.pqc-lista li','.pqc-cita','.pqc-pilar','.pqc-direccion','.pqc-res h3','.pqc-formato','.pqc-persona','.pqc-cta h3','.pqc-cta .btn'];
     var nodos = document.querySelectorAll(sel.join(','));
