@@ -124,6 +124,7 @@
   }
   .tabs { display: flex; max-width: 1040px; margin: 0 auto; }
   .tab {
+    text-decoration: none; text-align: center;
     flex: 1; padding: 18px 10px;
     background: none; border: none;
     font-family: 'Cormorant Garamond', serif;
@@ -442,7 +443,7 @@
   }
 
   @media (max-width: 860px) { .tabs-bar { top: 58px; } }
-  #servicios, #proceso, #contacto, #presencia-que-comunica, .tabs-bar { scroll-margin-top: 124px; }
+  #reinicia-tu-imagen, #proceso, #contacto, #presencia-que-comunica, .tabs-bar { scroll-margin-top: 124px; }
 
   /* Títulos en Montserrat Bold */
   h1, h2, h3 { font-family:'Montserrat',sans-serif !important; font-weight:700 !important; letter-spacing:-.02em; line-height:1.15; }
@@ -503,6 +504,7 @@
   <div class="tabs">
     <button class="tab activa" id="tab-ti" onclick="mostrarTab('ti')">Para ti</button>
     <button class="tab" id="tab-empresas" onclick="mostrarTab('empresas')">Para empresas</button>
+    <a class="tab" href="/test/">Haz el test</a>
   </div>
 </nav>
 
