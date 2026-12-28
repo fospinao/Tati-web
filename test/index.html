@@ -50,8 +50,6 @@
   .cita .btn { background:var(--rosa); border-color:var(--rosa); color:var(--ciruela); }
   .cita .btn:hover { background:var(--marfil); border-color:var(--marfil); }
   .cita small { display:block; margin-top:14px; font-size:14px; opacity:.8; }
-  .resultado strong { font-weight:500; color:var(--ciruela); }
-  .resultado p a { color:var(--ciruela); font-weight:500; }
   .fin { border-top:1px solid rgba(61,44,58,.14); margin-top:26px; padding-top:24px; }
   .agenda { width:min(1000px, calc(100vw - 48px)); height:min(760px, calc(100vh - 48px)); max-width:none; max-height:none; margin:auto; border:none; border-radius:6px; background:var(--blanco); overflow:hidden; }
   .agenda::backdrop { background:rgba(61,44,58,.62); }
@@ -195,10 +193,8 @@
     mostrar('resultado', '<div class="etiqueta">' + r.eti + '</div><h1>' + r.tit + '</h1>' +
       r.txt.map(function (t) { return '<p>' + t + '</p>'; }).join('') +
       '<div class="cita"><p>' + r.cita + '</p><a class="btn" id="agendar" href="' + AGENDA_LINK + '" target="_blank" rel="noopener">Agenda tu cita</a><small>30 minutos conmigo, por Google Meet</small></div>' +
-      '<p><strong>Si este resultado resonó contigo…</strong><br>Escríbeme REFLEJO por <a href="https://www.instagram.com/tati.imagen/" target="_blank" rel="noopener">Instagram</a>.<br>Quiero leerte y ayudarte a entender qué podría estar comunicando tu imagen en esta etapa de tu vida.</p>' +
       '<div class="fin"><div class="etiqueta">¡Gracias por haber llegado hasta el final!</div>' +
       '<p>Deseo que este test te haya mostrado que la relación con la imagen tiene más profundidad de la que imaginabas.</p>' +
-      '<p>Puedes escribirme por Instagram y contarme tu resultado, ¡me encantaría conversar contigo! <a href="https://www.instagram.com/tati.imagen/" target="_blank" rel="noopener">@tati.imagen</a></p>' +
       '<button type="button" class="atras" id="repetir">Repetir el test</button></div>');
     document.getElementById('agendar').addEventListener('click', abrirAgenda);
     document.getElementById('repetir').onclick = function () { resp = []; inicio(); };
