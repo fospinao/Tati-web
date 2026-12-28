@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Test de imagen: ¿tu imagen refleja quién eres hoy? | Tati González</title>
-<meta name="description" content="Descubre si tu imagen actual refleja quién eres hoy. Seis preguntas y tu resultado al instante, con Tati González, coach de imagen en Medellín.">
+<meta name="description" content="Descubre si tu imagen actual refleja quién eres hoy. Seis preguntas para conocer tu resultado, con Tati González, coach de imagen en Medellín.">
 <link rel="canonical" href="https://www.tatigonzalez.com/test/">
 <meta property="og:title" content="Descubre si tu imagen actual refleja quién eres hoy">
-<meta property="og:description" content="Seis preguntas y tu resultado al instante.">
+<meta property="og:description" content="Seis preguntas para conocer tu resultado.">
 <meta property="og:url" content="https://www.tatigonzalez.com/test/">
 <meta property="og:image" content="https://www.tatigonzalez.com/assets/hero.jpg">
 <meta property="og:type" content="website">
@@ -28,15 +28,16 @@
   .pantalla:focus { outline:none; }
   @keyframes entra { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
   @media (prefers-reduced-motion: reduce) { .pantalla { animation:none; } }
-  body.portada { background:linear-gradient(rgba(247,244,239,.86), rgba(247,244,239,.86)), url(/assets/tati-brazos-ancho.jpg) center / cover fixed no-repeat var(--marfil); }
-  body.portada .wrap { max-width:1040px; }
-  .inicio { display:grid; gap:28px; }
-  .inicio h1 { font-size:clamp(29px,4.4vw,48px); margin-bottom:16px; }
-  .inicio .etiqueta { color:#735C33; }
-  .intro p { font-size:18.5px; font-weight:400; max-width:460px; }
-  .tarjeta { background:var(--marfil); border:1px solid rgba(61,44,58,.1); border-radius:8px; box-shadow:0 18px 50px rgba(61,44,58,.2); padding:32px 28px; }
-  .tarjeta h2 { font-size:29px; }
-  .tarjeta .sub { color:var(--grafito); margin:4px 0 20px; }
+  body.portada { background:linear-gradient(rgba(247,244,239,.6), rgba(247,244,239,.6)), url(/assets/test-fondo.jpg) center / cover fixed no-repeat var(--marfil); }
+  .tarjeta { background:var(--marfil); border:1px solid rgba(61,44,58,.1); border-radius:8px; box-shadow:0 18px 50px rgba(61,44,58,.2); padding:36px 28px 32px; }
+  .inicio .tarjeta { text-align:center; }
+  .inicio h1 { font-size:clamp(29px,6vw,42px); margin-bottom:18px; }
+  .inicio p { color:var(--grafito); font-weight:400; max-width:470px; margin:0 auto 14px; }
+  .inicio .btn { margin-top:14px; }
+  .inicio .nota { font-size:15px; margin:14px auto 0; }
+  .datos .tarjeta { max-width:500px; margin:0 auto; }
+  .tarjeta h2 { font-size:28px; }
+  .tarjeta .sub { color:var(--grafito); font-weight:400; margin:8px 0 22px; }
   .tarjeta label { display:block; }
   .tarjeta .campo { font-size:12.5px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--grafito); margin-bottom:15px; }
   .tarjeta .campo input { display:block; width:100%; margin-top:6px; padding:14px; font:400 17px 'Jost',sans-serif; color:var(--ciruela); background:var(--blanco); border:1px solid rgba(61,44,58,.28); border-radius:4px; }
@@ -45,10 +46,7 @@
   .acepto input { flex:none; width:19px; height:19px; margin-top:1px; accent-color:var(--ciruela); }
   .error { color:#9B2C3B; font-weight:400; font-size:15px; margin:14px 0 0; }
   .error:empty { margin:4px 0 0; }
-  .tarjeta .btn { width:100%; }
-  .tarjeta .nota { font-size:14.5px; color:var(--grafito); text-align:center; margin-top:14px; }
-  @media (min-width:861px) { .inicio { grid-template-columns:1.1fr 430px; gap:60px; align-items:center; } }
-  .ayuda { color:var(--grafito); font-size:16px; border-left:2px solid var(--rosa); padding-left:14px; margin-bottom:24px; }
+  .datos .btn { width:100%; }
   .btn { display:inline-block; padding:16px 34px; font:500 14px 'Jost',sans-serif; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; text-align:center; border-radius:2px; border:1px solid var(--ciruela); background:var(--ciruela); color:var(--marfil); cursor:pointer; transition:background .25s, border-color .25s; }
   .btn:hover { background:var(--rosa); border-color:var(--rosa); }
   a:focus-visible, button:focus-visible, .acepto input:focus-visible { outline:2px solid var(--oro); outline-offset:3px; }
@@ -104,7 +102,7 @@
 
   var COMUNIDAD = 'https://chat.whatsapp.com/E1O5ar9eFclEpqHE7tcX1H';
 
-  // Misma hoja de registros del estudio y los talleres; guarda en la pestaña "Test" (Apps Script v14 o posterior)
+  // Misma hoja de registros del estudio y los talleres; guarda en la pestaña "Test"
   var HOJA_URL = 'https://script.google.com/macros/s/AKfycbwVsb_S0zJgqTh1JYa85V4mBh2N6E90YPHu6g-HZP3gPFdKEgQDb9IwlbGRx8jSEZv2/exec';
 
   // Preguntas y resultados: textos de Tati (test original en Tally)
@@ -179,21 +177,16 @@
   }
 
   var caja = document.getElementById('test'), resp = [], paso = -1, bloqueado = false;
-  var datos = { tipo: 'test', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), nombre: '', telefono: '', correo: '', autoriza: false };
+  var registrada = false;
 
-  // Se envía al empezar y al terminar con el mismo id: la hoja actualiza la fila. Si falla, el test sigue igual.
-  function guardar(k) {
-    var d = Object.assign({}, datos);
-    if (k) {
-      d.resultado = (k === 'E' ? 'Empate' : k) + ' · ' + RESULTADOS[k].tit;
-      d.respuestas = resp.map(function (r) { return 'ABCD'[r]; }).join(' ');
-    }
+  // Va a la hoja de Tati. Si el envío falla, la persona igual ve su resultado.
+  function guardar(d) {
     try { fetch(HOJA_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).catch(function () {}); } catch (x) {}
   }
 
   function mostrar(clase, html) {
     caja.innerHTML = '<section class="pantalla ' + clase + '" tabindex="-1">' + html + '</section>';
-    document.body.classList.toggle('portada', clase === 'inicio');
+    document.body.classList.toggle('portada', clase !== 'pregunta' && clase !== 'resultado');
     window.scrollTo(0, 0);
     if (paso >= 0) caja.firstElementChild.focus({ preventScroll: true });
     bloqueado = false;
@@ -201,31 +194,43 @@
 
   function inicio() {
     paso = -1;
-    mostrar('inicio', '<div class="intro"><div class="etiqueta">Test de imagen</div>' +
+    mostrar('inicio', '<div class="tarjeta"><div class="etiqueta">Test de imagen</div>' +
       '<h1>Descubre si tu imagen actual refleja quién eres hoy.</h1>' +
-      '<p>Este test no busca decirte qué estilo tienes. Busca ayudarte a identificar desde qué lugar estás construyendo tu imagen hoy.</p></div>' +
-      '<form class="tarjeta" id="form" novalidate><h2>Haz el test</h2><p class="sub">Gratis · 6 preguntas · resultado al instante</p>' +
+      '<p>Este test no busca decirte qué estilo tienes.<br>Busca ayudarte a identificar desde qué lugar estás construyendo tu imagen hoy.</p>' +
+      '<p>No necesitas identificarte al 100% con una respuesta.<br>Elige la opción que MÁS se acerque a cómo te has sentido últimamente.</p>' +
+      '<button class="btn" type="button" id="empezar">Haz el test</button><p class="nota">Gratis · 6 preguntas</p></div>');
+    document.getElementById('empezar').onclick = function () { pregunta(0); };
+  }
+
+  // Último paso: los datos se piden una sola vez, antes de mostrar el resultado
+  function pedirDatos() {
+    var k = calcular(resp);
+    if (registrada) { resultado(k); return; }
+    paso = PREGUNTAS.length;
+    mostrar('datos', '<form class="tarjeta" id="form" novalidate><div class="etiqueta">Último paso</div><h2>Tu resultado está listo</h2>' +
+      '<p class="sub">Déjame tus datos para mostrártelo.</p>' +
       '<label class="campo">Nombre<input id="fNombre" type="text" autocomplete="name" placeholder="Tu nombre"></label>' +
-      '<label class="campo">WhatsApp<input id="fTel" type="tel" autocomplete="tel" placeholder="300 000 0000"></label>' +
       '<label class="campo">Correo electrónico<input id="fCorreo" type="email" autocomplete="email" placeholder="tu@correo.com"></label>' +
+      '<label class="campo">WhatsApp (opcional)<input id="fTel" type="tel" autocomplete="tel" placeholder="300 000 0000"></label>' +
       '<label class="acepto"><input id="fAutoriza" type="checkbox"><span>Autorizo a Tati González a tratar mis datos para registrar mi test y contactarme sobre mi resultado y sus servicios, conforme a la Ley 1581 de 2012.</span></label>' +
       '<div class="error" id="fError" role="alert"></div>' +
-      '<button class="btn" type="submit">Empezar el test</button>' +
-      '<p class="nota">Al final ves tu resultado y la entrada a mi comunidad de WhatsApp.</p></form>');
+      '<button class="btn" type="submit">Ver mi resultado</button><button type="button" class="atras">Volver</button></form>');
     var f = function (id) { return document.getElementById(id); };
-    f('fNombre').value = datos.nombre; f('fTel').value = datos.telefono; f('fCorreo').value = datos.correo; f('fAutoriza').checked = datos.autoriza;
+    caja.querySelector('.atras').onclick = function () { pregunta(PREGUNTAS.length - 1); };
     f('form').onsubmit = function (e) {
       e.preventDefault();
-      var n = f('fNombre').value.trim(), t = f('fTel').value.trim(), c = f('fCorreo').value.trim().toLowerCase(), falta = '';
+      var n = f('fNombre').value.trim(), t = f('fTel').value.trim(), c = f('fCorreo').value.trim().toLowerCase(), falta = null;
       if (n.length < 2) falta = ['fNombre', 'Escribe tu nombre.'];
-      else if (t.replace(/\D/g, '').length < 7) falta = ['fTel', 'Revisa tu número de WhatsApp.'];
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)) falta = ['fCorreo', 'Revisa tu correo.'];
-      else if (!f('fAutoriza').checked) falta = ['fAutoriza', 'Marca la autorización para continuar.'];
+      else if (t && t.replace(/\D/g, '').length < 7) falta = ['fTel', 'Revisa tu número de WhatsApp o déjalo vacío.'];
+      else if (!f('fAutoriza').checked) falta = ['fAutoriza', 'Marca la autorización para ver tu resultado.'];
       f('fError').textContent = falta ? falta[1] : '';
       if (falta) { f(falta[0]).focus(); return; }
-      datos.nombre = n; datos.telefono = t; datos.correo = c; datos.autoriza = true;
-      guardar();
-      pregunta(0);
+      registrada = true;
+      guardar({ tipo: 'test', nombre: n, correo: c, telefono: t, autoriza: true,
+        resultado: (k === 'E' ? 'Empate' : k) + ' · ' + RESULTADOS[k].tit,
+        respuestas: resp.map(function (x) { return 'ABCD'[x]; }).join(' ') });
+      resultado(k);
     };
   }
 
@@ -234,7 +239,6 @@
     var p = PREGUNTAS[i];
     mostrar('pregunta', '<div class="avance" aria-hidden="true"><i style="width:' + ((i + 1) / PREGUNTAS.length * 100) + '%"></i></div>' +
       '<div class="etiqueta">Pregunta ' + (i + 1) + ' de ' + PREGUNTAS.length + '</div><h2>' + p[0] + '</h2>' +
-      (i ? '' : '<p class="ayuda">No necesitas identificarte al 100% con una respuesta. Elige la opción que MÁS se acerque a cómo te has sentido últimamente.</p>') +
       p[1].map(function (t, j) {
         return '<button type="button" class="opcion' + (resp[i] === j ? ' elegida' : '') + '" data-j="' + j + '"><b aria-hidden="true">' + 'ABCD'[j] + '</b><span>' + t + '</span></button>';
       }).join('') + '<button type="button" class="atras">Volver</button>');
@@ -244,7 +248,7 @@
         bloqueado = true;
         resp[i] = Number(b.dataset.j);
         caja.querySelectorAll('.opcion').forEach(function (o) { o.classList.toggle('elegida', o === b); });
-        setTimeout(function () { if (i + 1 < PREGUNTAS.length) pregunta(i + 1); else { var k = calcular(resp); guardar(k); resultado(k); } }, 260);
+        setTimeout(function () { if (i + 1 < PREGUNTAS.length) pregunta(i + 1); else pedirDatos(); }, 260);
       };
     });
     caja.querySelector('.atras').onclick = function () { if (i) pregunta(i - 1); else inicio(); };
