@@ -74,12 +74,6 @@
   .resultado strong { font-weight:500; color:var(--ciruela); }
   .resultado p a { color:var(--ciruela); font-weight:500; }
   .fin { border-top:1px solid rgba(61,44,58,.14); margin-top:26px; padding-top:24px; }
-  .agenda { width:min(1000px, calc(100vw - 48px)); height:min(760px, calc(100vh - 48px)); max-width:none; max-height:none; margin:auto; border:none; border-radius:6px; background:var(--blanco); overflow:hidden; }
-  .agenda::backdrop { background:rgba(61,44,58,.62); }
-  .agenda-in { display:flex; flex-direction:column; height:100%; }
-  .agenda-barra { display:flex; align-items:center; justify-content:space-between; padding:10px 12px 10px 24px; background:var(--marfil); border-bottom:1px solid rgba(61,44,58,.14); font-weight:500; }
-  .agenda-x { width:44px; height:44px; background:none; border:none; font-size:28px; line-height:1; color:var(--ciruela); cursor:pointer; }
-  .agenda iframe { flex:1; width:100%; border:0; }
 </style>
 </head>
 <body>
@@ -88,17 +82,12 @@
   <noscript><p>Para hacer el test, activa JavaScript en tu navegador.</p></noscript>
 </main>
 
-<dialog class="agenda" id="agenda" aria-labelledby="agendaTit">
-  <div class="agenda-in">
-    <div class="agenda-barra"><span id="agendaTit">Agenda tu cita con Tati</span><button class="agenda-x" id="agendaX" type="button" aria-label="Cerrar">×</button></div>
-  </div>
-</dialog>
+<script src="/assets/agenda.js" data-origen="Test de imagen"></script>
 
 <script>
 (function () {
-  // Mismo calendario que la sección Reinicia tu imagen de la portada
+  // Mismo calendario que la portada; /assets/agenda.js pone las preguntas antes de abrirlo
   var AGENDA_LINK = 'https://calendar.app.google/yNoJ4pDUQ7yZNKkE8';
-  var AGENDA_VENTANA = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3H7MIFjVsFwIBZqo6KvTpEwxf8ANr9DpGpTNHF05LciuUUuDlLyBGd57D7KHmaXsgWzBkrRMot?gv=true';
 
   var COMUNIDAD = 'https://chat.whatsapp.com/E1O5ar9eFclEpqHE7tcX1H';
 
@@ -227,6 +216,7 @@
       f('fError').textContent = falta ? falta[1] : '';
       if (falta) { f(falta[0]).focus(); return; }
       registrada = true;
+      try { localStorage.setItem('tg-registro', JSON.stringify({ nombre: n, correo: c, telefono: t })); } catch (x) {}   // para no volver a pedirlos al agendar
       guardar({ tipo: 'diagnostico', origen: 'Test de imagen', nombre: n, correo: c, telefono: t, autoriza: true,
         resultado: (k === 'E' ? 'Empate' : k) + ' · ' + RESULTADOS[k].tit,
         respuestas: resp.map(function (x) { return 'ABCD'[x]; }).join(' ') });
@@ -259,7 +249,7 @@
     paso = PREGUNTAS.length;
     mostrar('resultado', '<div class="etiqueta">' + r.eti + '</div><h1>' + r.tit + '</h1>' +
       r.txt.map(function (t) { return '<p>' + t + '</p>'; }).join('') +
-      '<div class="cita"><p>' + r.cita + '</p><a class="btn" id="agendar" href="' + AGENDA_LINK + '" target="_blank" rel="noopener">Agenda tu cita</a><small>30 minutos conmigo, por Google Meet</small></div>' +
+      '<div class="cita"><p>' + r.cita + '</p><a class="btn" data-agenda href="' + AGENDA_LINK + '" target="_blank" rel="noopener">Agenda tu cita</a><small>30 minutos conmigo, por Google Meet</small></div>' +
       '<div class="comunidad"><h2>Entra a mi comunidad de WhatsApp</h2><p>Sigamos conversando sobre tu imagen, más allá de este resultado.</p>' +
       '<a class="btn btn-wa" href="' + COMUNIDAD + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>Entrar a la comunidad</a></div>' +
       '<p><strong>Si este resultado resonó contigo…</strong><br>Escríbeme REFLEJO por <a href="https://www.instagram.com/tati.imagen/" target="_blank" rel="noopener">Instagram</a>.<br>Quiero leerte y ayudarte a entender qué podría estar comunicando tu imagen en esta etapa de tu vida.</p>' +
@@ -267,26 +257,8 @@
       '<p>Deseo que este test te haya mostrado que la relación con la imagen tiene más profundidad de la que imaginabas.</p>' +
       '<p>Puedes escribirme por Instagram y contarme tu resultado, ¡me encantaría conversar contigo! <a href="https://www.instagram.com/tati.imagen/" target="_blank" rel="noopener">@tati.imagen</a></p>' +
       '<button type="button" class="atras" id="repetir">Repetir el test</button></div>');
-    document.getElementById('agendar').addEventListener('click', abrirAgenda);
     document.getElementById('repetir').onclick = function () { resp = []; pregunta(0); };
   }
-
-  // En computador el calendario se abre encima; en celular el enlace abre Google Calendar
-  var d = document.getElementById('agenda');
-  function abrirAgenda(e) {
-    if (!d.showModal || e.ctrlKey || e.metaKey || e.shiftKey || !window.matchMedia('(min-width: 861px) and (min-height: 600px)').matches) return;
-    e.preventDefault();
-    if (!d.querySelector('iframe')) {
-      var f = document.createElement('iframe');
-      f.title = 'Calendario para agendar tu cita con Tati'; f.src = AGENDA_VENTANA;
-      d.firstElementChild.appendChild(f);
-    }
-    document.documentElement.style.overflow = 'hidden';
-    d.showModal();
-  }
-  document.getElementById('agendaX').onclick = function () { d.close(); };
-  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-  d.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
 
   inicio();
 })();

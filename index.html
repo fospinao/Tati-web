@@ -348,13 +348,6 @@
   .reinicia .reinicia-nota { margin-top: 16px; font-size: 14px; }
   #reinicia-tu-imagen { scroll-margin-top: 124px; }
   @media (max-width: 760px) { .reinicia-cta .btn { width: 100%; text-align: center; } }
-  .agenda { width: min(1000px, calc(100vw - 48px)); height: min(760px, calc(100vh - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; border: none; border-radius: 6px; background: var(--blanco); overflow: hidden; }
-  .agenda::backdrop { background: rgba(61,44,58,.62); }
-  .agenda-in { display: flex; flex-direction: column; height: 100%; }
-  .agenda-barra { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 24px; background: var(--marfil); border-bottom: 1px solid rgba(61,44,58,.14); font-weight: 500; }
-  .agenda-x { width: 44px; height: 44px; background: none; border: none; font-size: 28px; line-height: 1; color: var(--ciruela); cursor: pointer; }
-  .agenda-x:focus-visible { outline: 2px solid var(--oro); }
-  .agenda iframe { flex: 1; width: 100%; border: 0; }
 
   /* Invitación al test de imagen */
   .invita { width: min(440px, calc(100vw - 40px)); margin: auto; padding: 38px 30px 24px; border: none; border-radius: 8px; background: var(--marfil); color: var(--ciruela); text-align: center; }
@@ -787,35 +780,8 @@
 })();
 </script>
 
-<!-- Agenda de Reinicia tu imagen: en computador se abre encima de la página; en celular el enlace abre Google Calendar -->
-<dialog class="agenda" id="agenda" aria-labelledby="agendaTit">
-  <div class="agenda-in">
-    <div class="agenda-barra"><span id="agendaTit">Agenda tu cita con Tati</span><button class="agenda-x" id="agendaX" type="button" aria-label="Cerrar">×</button></div>
-  </div>
-</dialog>
-<script>
-(function(){
-  var URL_AGENDA='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3H7MIFjVsFwIBZqo6KvTpEwxf8ANr9DpGpTNHF05LciuUUuDlLyBGd57D7KHmaXsgWzBkrRMot?gv=true';
-  var d=document.getElementById('agenda'), botones=document.querySelectorAll('[data-agenda]');
-  if(!d.showModal) return;
-  function soltar(){ document.documentElement.style.overflow=''; }
-  function abrir(e){
-    if(e.ctrlKey||e.metaKey||e.shiftKey||!window.matchMedia('(min-width: 861px) and (min-height: 600px)').matches) return;
-    e.preventDefault();
-    if(!d.querySelector('iframe')){
-      var f=document.createElement('iframe');
-      f.title='Calendario para agendar tu cita con Tati'; f.src=URL_AGENDA;
-      d.firstElementChild.appendChild(f);
-    }
-    document.documentElement.style.overflow='hidden';
-    d.showModal();
-  }
-  botones.forEach(function(b){ b.addEventListener('click',abrir); });
-  document.getElementById('agendaX').addEventListener('click',function(){ d.close(); });
-  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
-  d.addEventListener('close',soltar);
-})();
-</script>
+<!-- "Agenda tu cita": preguntas cortas y luego el calendario de Google -->
+<script src="/assets/agenda.js" data-origen="Portada"></script>
 
 <script>
   function mostrarTab(cual, sinDesplazar) {
