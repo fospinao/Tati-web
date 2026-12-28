@@ -327,14 +327,14 @@
     <form class="rg-caja" id="rgForm" novalidate>
       <div class="eyebrow">Último paso</div>
       <h3 id="rgTit">Tu diagnóstico está listo</h3>
-      <p>Déjame tus datos para mostrártelo.</p>
+      <p id="rgTexto">Déjame tus datos para mostrártelo.</p>
       <input id="rgNombre" type="text" placeholder="Nombre" aria-label="Nombre" autocomplete="name">
       <input id="rgCorreo" type="email" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email">
       <input id="rgTel" type="tel" placeholder="WhatsApp (opcional)" aria-label="WhatsApp, opcional" autocomplete="tel">
       <label class="rg-check"><input id="rgAutoriza" type="checkbox"> Autorizo a Tati González a tratar mis datos para registrar mi diagnóstico y contactarme sobre mi resultado y sus servicios, conforme a la Ley 1581 de 2012.</label>
       <div class="rg-error" id="rgError" role="alert"></div>
       <div class="fila">
-        <button type="submit" class="btn-carga">Ver mi diagnóstico</button>
+        <button type="submit" class="btn-carga" id="rgBoton">Ver mi diagnóstico</button>
         <button type="button" class="btn-carga sec" id="rgCancelar">Volver</button>
       </div>
     </form>
@@ -828,6 +828,21 @@
   function miRegistro(){ try{ return JSON.parse(localStorage.getItem('tg-registro')||'null'); }catch(e){ return null; } }
   var registro = miRegistro(), aceptoIA = false, enviado = '';
 
+  // Tope de fotos con IA (cada una se paga): 3 por persona; para seguir, deja sus datos
+  var TOPE_IA = 3, fotosIA = 0;
+  try{ fotosIA = Number(localStorage.getItem('tg-ia-fotos')) || 0; }catch(e){}
+  function contarFotoIA(){ fotosIA++; try{ localStorage.setItem('tg-ia-fotos', fotosIA); }catch(e){} }
+  var pideSeguirIA = false;
+  function abrirDatos(porTope){
+    pideSeguirIA = porTope;
+    var listo = favs.length>=3;
+    document.getElementById('rgTit').textContent = porTope ? 'Ya usaste tus '+TOPE_IA+' pruebas con IA' : 'Tu diagnóstico está listo';
+    document.getElementById('rgTexto').textContent = !porTope ? 'Déjame tus datos para mostrártelo.' :
+      listo ? 'Déjame tus datos para ver tu diagnóstico y seguir probando.' : 'Déjame tus datos para seguir probando.';
+    document.getElementById('rgBoton').textContent = porTope && !listo ? 'Seguir probando' : 'Ver mi diagnóstico';
+    elReg.classList.add('ver'); document.getElementById('rgNombre').focus();
+  }
+
   // Antes de la primera prueba con IA: aviso de que la foto va a Google
   var elAviso=document.getElementById('avisoIA');
   document.getElementById('iaCancelar').addEventListener('click', function(){ elAviso.classList.remove('ver'); });
@@ -870,7 +885,7 @@
     elGuia.classList.toggle('falta', favs.length<3);
     if(favs.length<3){ elGuia.scrollIntoView({behavior:'smooth', block:'center'}); return; }
     if(registro){ mostrarDiagnostico(); return; }
-    elReg.classList.add('ver'); document.getElementById('rgNombre').focus();
+    abrirDatos(false);
   });
   document.getElementById('rgCancelar').addEventListener('click', function(){ elReg.classList.remove('ver'); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ elReg.classList.remove('ver'); elAviso.classList.remove('ver'); } });
@@ -881,12 +896,16 @@
     if(nombre.length<2) falta=['rgNombre','Escribe tu nombre.'];
     else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) falta=['rgCorreo','Revisa tu correo.'];
     else if(tel && tel.replace(/\D/g,'').length<7) falta=['rgTel','Revisa tu número de WhatsApp o déjalo vacío.'];
-    else if(!c('rgAutoriza').checked) falta=['rgAutoriza','Marca la autorización para ver tu diagnóstico.'];
+    else if(!c('rgAutoriza').checked) falta=['rgAutoriza','Marca la autorización para continuar.'];
     c('rgError').textContent = falta ? falta[1] : '';
     if(falta){ c(falta[0]).focus(); return; }
     registro={nombre:nombre, correo:correo, telefono:tel};
     try{ localStorage.setItem('tg-registro', JSON.stringify(registro)); }catch(x){}
     elReg.classList.remove('ver');
+    if(pideSeguirIA && favs.length<3){   // aún no hay diagnóstico: queda en la pestaña Registros y sigue con la IA
+      enviarHoja({tipo:'registro', nombre:nombre, ciudad:'', correo:correo, telefono:tel, autoriza:true});
+      btnIA.click(); return;
+    }
     mostrarDiagnostico();
   });
 
@@ -919,6 +938,7 @@
       btnIA.classList.remove('sec'); estadoIA(''); pintarTodo(); return;
     }
     if(ia){ activarIA(); return; }
+    if(!registro && fotosIA>=TOPE_IA){ abrirDatos(true); return; }
     if(!aceptoIA){ elAviso.classList.add('ver'); document.getElementById('iaAceptar').focus(); return; }
     btnIA.disabled=true; elCarga.classList.add('ver'); estadoIA('');
     var ctrl=('AbortController' in window)? new AbortController():null;
@@ -928,6 +948,7 @@
     .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
     .then(function(res){
       if(!res.ok || !res.j.image) throw new Error(res.j.error || 'No se pudo generar');
+      contarFotoIA();
       return new Promise(function(ok, no){
         var im=new Image(); im.onload=function(){ ok(im); }; im.onerror=function(){ no(new Error('Imagen inválida')); };
         im.src='data:'+(res.j.mime||'image/png')+';base64,'+res.j.image;
