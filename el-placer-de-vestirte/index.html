@@ -122,7 +122,7 @@
 
   /* Hero */
   .hero { padding:56px 0 76px; }
-  .hero-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:56px; align-items:center; }
+  .hero-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:56px; align-items:start; }
   .hero h1 { font-size:clamp(38px,5.6vw,64px); line-height:1.04; margin-bottom:18px; }
   .hero h1 em { font-style:italic; color:var(--rosa); }
   .hero .nombre { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(20px,2.4vw,25px); color:var(--oro); margin-bottom:20px; }
@@ -140,6 +140,7 @@
   .precio-hero strong { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:500; }
   .precio-hero small { font-size:13px; color:var(--grafito); }
   .hero .foto img { aspect-ratio:1410/880; }
+  @media (min-width:861px) { .hero .foto { margin-top:12px; } }
 
   /* Intro */
   .intro { background:var(--blanco); }
