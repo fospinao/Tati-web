@@ -926,7 +926,7 @@
   var total=null, pagados=null, agotado=false;
   function listo(){ if(total===null||pagados===null) return; var n=Math.max(0,total-pagados);
     if(n<=0){ agotado=true; m.hidden=true; return; }
-    document.getElementById('pvCupos').textContent = n<=5 ? 'pocos cupos disponibles' : 'cupos limitados'; }   // no se muestra la cantidad
+    }   // no se muestra la cantidad de cupos
   fetch('/talleres.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){ var t=j['El Placer de Vestirte']; if(t&&t.cupos){ total=Number(t.cupos); listo(); } }).catch(function(){});
   window.__cuposInicio=function(d){ if(d&&typeof d.pagados==='number'){ pagados=d.pagados; listo(); } };
   var sc=document.createElement('script');
